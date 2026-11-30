@@ -89,9 +89,9 @@
         const details = (t.details || []).filter(Boolean);
         if (details.length > 4) {
           // Big sections become smaller study sessions, each with the same rating.
-          chunk(details).forEach((part, k) => out.push({ id: `${t.id}-p${k}`, baseId: t.id, name: t.text, items: part, text: `${t.text}: ${part.join(", ")}`, conf: t.conf, isPart: true, resources: t.resources || [], examPart: t.part || "" }));
+          chunk(details).forEach((part, k) => out.push({ id: `${t.id}-p${k}`, baseId: t.id, name: t.text, items: part, text: `${t.text}: ${part.join(", ")}`, conf: t.conf, isPart: true, resources: t.resources || [], examPart: t.part || "", style: t.style || "" }));
         } else {
-          out.push({ id: t.id, baseId: t.id, name: t.text, items: details, text: details.length ? `${t.text}: ${details.join(", ")}` : t.text, conf: t.conf, resources: t.resources || [], examPart: t.part || "" });
+          out.push({ id: t.id, baseId: t.id, name: t.text, items: details, text: details.length ? `${t.text}: ${details.join(", ")}` : t.text, conf: t.conf, resources: t.resources || [], examPart: t.part || "", style: t.style || "" });
         }
       });
       return out;
@@ -126,7 +126,7 @@
         const weight = (6 - conf) + (isNaN(grade) ? 0 : grade < 80 ? 2 : grade < 88 ? 1 : 0);
         for (let r = 0; r < reps; r++) {
           const kind = r === 0 ? "rebuild" : (r === reps - 1 && reps >= 3 ? "mix" : "quiz");
-          tasks.push({ classId: e.id, topicId: t.id, baseId: t.baseId || t.id, topicText: t.text, name: t.name || t.text, items: t.items || [], resources: t.resources || [], examPart: t.examPart || "", rep: r, reps, kind, weight, deadline: topicDeadline, earliest: null, done: false });
+          tasks.push({ classId: e.id, topicId: t.id, baseId: t.baseId || t.id, topicText: t.text, name: t.name || t.text, items: t.items || [], resources: t.resources || [], examPart: t.examPart || "", style: t.style || "", rep: r, reps, kind, weight, deadline: topicDeadline, earliest: null, done: false });
         }
       });
       const allRes = [];
@@ -156,6 +156,7 @@
   // What kind of topic is this? Used to pick a study method that fits.
   // The section name ("Figures of Speech: ...") decides first, then the details.
   function kindOf(task) {
+    if (task.style) return task.style;       // set by the study guide (for example "skills" or "membean")
     const full = (task.topicText || "").toLowerCase();
     const name = full.split(":")[0];
     const k = kindOfText(name, task.classId);
@@ -177,9 +178,15 @@
   }
 
   /* ---------- Overview + numbered steps, built from the study guide ---------- */
-  const joinList = list => list.length <= 1 ? (list[0] || "") : list.length === 2 ? `${list[0]} and ${list[1]}` : `${list.slice(0, -1).join(", ")}, and ${list[list.length - 1]}`;
+  // Items that contain commas are separated with semicolons, so the list stays readable.
+  const joinList = list => {
+    if (list.length <= 1) return list[0] || "";
+    const sep = list.some(x => x.includes(",")) ? ";" : ",";
+    if (list.length === 2) return sep === ";" ? `${list[0]}; and ${list[1]}` : `${list[0]} and ${list[1]}`;
+    return `${list.slice(0, -1).join(`${sep} `)}${sep} and ${list[list.length - 1]}`;
+  };
   // "Review sheets pgs. 2-5" -> "review sheets pgs. 2-5" (keeps names like "Veracross" capitalized)
-  const lc = t => /^[A-Z][a-z]/.test(t) && !/^(Veracross|Quizlet|Google|Shakespeare|The |Writing with Power|Holt Handbook|Sadlier|Long Way Down|Ghost Boys|Good Enough|Formative)/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
+  const lc = t => /^[A-Z][a-z]/.test(t) && !/^(Veracross|Quizlet|Google|Shakespeare|The |Writing with Power|Holt Handbook|Sadlier|Long Way Down|Ghost Boys|Good Enough|Formative|Deceptions|Daredevils|Membean|PowerSchool)/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
 
   // Pick the teacher's resources that fit a purpose: strong matches first, then weaker ones.
   function pickRes(res, purpose) {
@@ -256,7 +263,11 @@
     }
 
     if (task.kind === "rebuild") {
-      overview = `First round on ${name}. ${fromGuide ? "Use your teacher's materials to build" : "Build"} a study tool you'll use again.${partNote}`;
+      const k0 = kindOf(task);
+      overview = k0 === "reading" ? `First round on ${name}. Practice reading a story you haven't seen, the way the exam will.${partNote}`
+        : k0 === "skills" ? `First round on ${name}. Do a practice lesson and learn from every mistake.${partNote}`
+        : k0 === "membean" ? `Keep up your Membean training. It's the best way to get ready for the vocabulary section.${partNote}`
+        : `First round on ${name}. ${fromGuide ? "Use your teacher's materials to build" : "Build"} a study tool you'll use again.${partNote}`;
       const s1 = open(learn);
       const map = {
         grammar: [s1, `Read the rules for ${items.length ? what : name.toLowerCase()}.`, `On a fresh page, redo the practice sentences for ${items.length ? what : name.toLowerCase()} without looking at your old answers.`, `Check your work${check.length ? ` with your ${one(check)}` : ""} and circle anything you missed.`, "For each one you missed, write the rule in your own words."],
@@ -270,6 +281,9 @@
         history: [s1, `Make a timeline or cause-and-effect chart for ${what}.`, "Add the key people, places, and dates.", "Explain it out loud from start to finish."],
         science: [s1, `Draw and label the key diagram or process for ${what} from memory.`, "Check it against your notes and fix or color the parts you missed.", "Explain each step out loud."],
         general: [s1, `Write a question and answer for each part of ${what}.`, "Read through them once, then cover the answers and quiz yourself.", "Put a star by anything you missed."],
+        reading: [s1, "Pick a short story you haven't read before (from review day or one your teacher posted).", `Read it once all the way through. Then answer: ${items.length ? what : "who, what, where, and why"}.`, "Find the protagonist, the conflict, the climax, and the theme.", "Check your answers with your notes and ask your teacher about anything you missed."],
+        skills: [s1, "Do one practice skill lesson, start to finish.", "Check your answers with the answer key.", `For each one you missed, figure out why. ${items.length ? `Look closely at ${what}.` : ""}`.trim(), "Ask your teacher about any you still don't get."],
+        membean: ["Open Membean.", "Do a full Membean training session.", "Go back over any words it marked as tricky.", "Say each tricky word and its meaning out loud, then use it in a sentence."],
         speaking: [s1, items.length ? `Write a few sentences${lang ? ` in ${lang}` : ""} for each of these: ${what}.` : `Write a short answer${lang ? ` in ${lang}` : ""} to each practice question.`, "Say each answer out loud 3 times, then try it without looking.", `Practice asking the questions too${lang === "French" ? ", with both tu and vous" : lang === "Spanish" ? ", with both tú and usted" : ""}.`],
         listening: [s1, `Have someone read aloud${lang ? ` in ${lang}` : ""} examples of each: ${what}. Or replay your class audio and review games. Write what you hear.`, "Check your spelling and accents.", "Redo any you missed until you get them right."],
         langwriting: [s1, items.length ? `Practice each of these${lang ? ` in ${lang}` : ""}: ${what}.` : `Write a practice paragraph${lang ? ` in ${lang}` : ""}.`, "Conjugate every verb and make sure adjectives agree.", "Check spelling and accents, then read it out loud."]
@@ -291,6 +305,9 @@
         history: `Without notes, explain the causes, events, and results for ${what}.`,
         science: `Without notes, explain ${what} step by step, or redraw the diagram.`,
         general: `Without notes, answer your own questions about ${what}.`,
+        reading: `Read a new short story and answer ${items.length ? what : "the comprehension questions"} without notes.`,
+        skills: `Do a new practice skill lesson without looking at the key, then check it.`,
+        membean: `Do another Membean training session and focus on the words you keep missing.`,
         speaking: `Have someone ask you the questions in a random order. Answer${lang ? ` in ${lang}` : ""} without notes, in full sentences.`,
         listening: `Have someone read aloud new examples (${what}) and write what you hear without looking at your notes.`,
         langwriting: `Without notes, write a new paragraph${lang ? ` in ${lang}` : ""} in 15 minutes. Then check verbs, agreement, spelling, and accents.`
@@ -642,7 +659,7 @@
     const { e, t } = cands[0];
     const now = new Date();
     const startMin = Math.ceil((now.getHours() * 60 + now.getMinutes()) / 5) * 5;
-    const task = { classId: e.id, topicId: t.id, baseId: t.baseId || t.id, topicText: t.text, name: t.name || t.text, items: t.items || [], resources: t.resources || [], kind: "quiz" };
+    const task = { classId: e.id, topicId: t.id, baseId: t.baseId || t.id, topicText: t.text, name: t.name || t.text, items: t.items || [], resources: t.resources || [], style: t.style || "", kind: "quiz" };
     return {
       id: uid(), date: today, start: D.toTime(Math.min(startMin, 23 * 60)), end: D.toTime(Math.min(startMin + len, 23 * 60 + 59)),
       classId: e.id, topicId: t.id, baseId: task.baseId, topicText: t.text, resources: task.resources,
