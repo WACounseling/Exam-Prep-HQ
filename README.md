@@ -188,24 +188,15 @@ Some exams happen in parts. For example, French and Spanish listening, essay, an
 
 If a student's plan needs more sessions than their study time allows, the plan fits itself first, exam by exam (the earliest exam first): it drops extra rounds for the topics they feel best about. Every topic keeps at least one session, and every class keeps its practice exam. If a topic's first session still doesn't fit before its exam, it takes the place of an extra round from another class. A warning appears only if even that doesn't fit.
 
-### Guides loaded so far (23 of 54 courses)
+### Guides loaded so far (27 of 48 courses)
 
 - **English (all 8):** 7 CP, 7 EP, 7 TP, 7 HP, 8 CP, 8 EP, 8 TP, 8 HP
 - **Science (7 of 8):** Science 7 CP, EP, TP, HP; Physical Science 8 CP, EP, TP. *Still needed: Physical Science 8 HP*
 - **World Languages (all 8):** French 1 HP, 7 EP, 8 EP, 8 HP; Spanish 1 HP, 7 EP, 8 EP, 8 HP. French and Spanish 8 include in-class exam parts. *Spanish 7 EP and 1 HP: in-class part dates still needed*
-- **Still needed:** all Mathematics (10), Social Studies (8), and Literature (6) courses
+- **Literature (4 of 6):** 7 EP, 8 CP, 8 EP, 8 HP. *Still needed: Literature 7 TP and 8 TP*
+- **Still needed:** all Mathematics (10) and Social Studies (8) courses
 
-English sessions point to review packet sections (Word files have no fixed page numbers) plus the exact *Writing with Power* and *Holt Handbook* pages and exercises listed in each packet.
-
-### Missed sessions, short on time, and after exams
-
-- **Missed sessions** appear in a **Missed** group (on My Study Plan) and at the top of Today. Each one offers **Do it now**, **Move to a new time**, or **Fit it into my next session**. That last option adds a 5-minute review of the missed material to that class's next session, so nothing new is added to the schedule. **Make up missed sessions** offers both choices for all missed sessions at once. Everything can be undone.
-- **Short on time mode** turns on by itself when an exam is 4 days away or less, or when first sessions won't all fit. The plan skips the gear check, combines up to 3 smaller topics into one **focus review**, and turns first rounds near an exam into focus reviews ("find what you don't know yet and practice just that"). Instead of warnings, students see one calm note with an **Add more study time** button (up to 3 sessions on school days, longer study windows, or studying on their free day).
-- **Exams that are over** drop out of the plan. After the last exam, Today says "You did it" with a short reflection prompt.
-- **"Add a session today"** is hidden after the day's study window (or 9 p.m.).
-- **My Study Plan and My Weekly Schedule** show the **next 7 days** starting today, then later days in 7-day blocks.
-- **Session cards on Today** show the overview. "See the steps" opens the rest, and the full steps also show on Start and the details screen.
-- **Teacher guide updates:** if a guide in `guides.js` has a newer `updated` date than the one a student loaded, Today shows "Your teacher updated the … study guide." One tap updates their topics and keeps their face ratings.
+Guide topics can set a **session style** that decides the kind of steps students get, for topics that don't fit the usual patterns: `reading` (read a story you haven't seen and answer comprehension questions), `skills` (do a practice skill lesson, check it with the key, and learn from each miss), `membean` (do a Membean training session), and `devices` (define each term and find examples). The Literature guides use these.
 
 ## Grades
 
