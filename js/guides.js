@@ -1679,6 +1679,322 @@ window.GUIDES = {
       }
     ]
   },
+  "Literature 7 EP": {
+    "updated": "2026-11-27",
+    "file": "",
+    "examTime": "8:40 to 9:50 a.m.",
+    "bring": "Pencils, or blue or black ink pens",
+    "topics": [
+      {
+        "text": "Literary Terms",
+        "details": [
+          "genre, fiction, and nonfiction",
+          "protagonist and antagonist",
+          "static and dynamic characters",
+          "tone and mood"
+        ],
+        "resources": [
+          "Review packet: Literary Terms list",
+          "Notes and handouts on Google Classroom"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Story Grammar",
+        "details": [
+          "point of view and setting",
+          "internal and external conflict",
+          "plot: Exp, BC, RA, C, FA, R",
+          "implied and stated theme"
+        ],
+        "resources": [
+          "Review packet: Story Grammar Elements",
+          "Story grammar handouts on PowerSchool Learning"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Reading New Stories",
+        "details": [
+          "comprehension questions",
+          "discussion questions"
+        ],
+        "resources": [
+          "Review-day practice stories",
+          "Notes and handouts on Google Classroom"
+        ],
+        "style": "reading"
+      },
+      {
+        "text": "Skill Work: Daredevils",
+        "details": [
+          "inference",
+          "main idea (too narrow, too broad)",
+          "sequence",
+          "summarizing and paraphrasing",
+          "antonyms and synonyms"
+        ],
+        "resources": [
+          "Daredevils skill book",
+          "Practice skill lessons on Google Classroom"
+        ],
+        "style": "skills"
+      },
+      {
+        "text": "Vocabulary: Membean",
+        "details": [
+          "the 50-question Membean assessment"
+        ],
+        "resources": [
+          "Membean"
+        ],
+        "style": "membean"
+      }
+    ]
+  },
+  "Literature 8 CP": {
+    "updated": "2026-11-27",
+    "file": "",
+    "examTime": "8:40 to 9:50 a.m.",
+    "bring": "Pencils, or blue or black ink pens",
+    "topics": [
+      {
+        "text": "Literary Terms",
+        "details": [
+          "genre, fiction, and nonfiction",
+          "protagonist and antagonist",
+          "static and dynamic characters",
+          "flat and round characters",
+          "situational, verbal, and dramatic irony",
+          "tone and mood"
+        ],
+        "resources": [
+          "Review packet: Literary Terms list",
+          "Notes and handouts on Google Classroom"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Story Grammar",
+        "details": [
+          "point of view and setting",
+          "internal and external conflict",
+          "plot: Exp, BC, RA, C, FA, R",
+          "implied and stated theme"
+        ],
+        "resources": [
+          "Review packet: Story Grammar Elements",
+          "Story grammar handouts on PowerSchool Learning"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Reading New Stories",
+        "details": [
+          "comprehension questions",
+          "discussion questions"
+        ],
+        "resources": [
+          "Review-day practice stories",
+          "Notes and handouts on Google Classroom"
+        ],
+        "style": "reading"
+      },
+      {
+        "text": "Skill Work: Deceptions",
+        "details": [
+          "inference",
+          "main idea (too narrow, too broad)",
+          "sequence",
+          "summarizing and paraphrasing",
+          "antonyms and synonyms"
+        ],
+        "resources": [
+          "Deceptions skill book",
+          "Practice skill lessons on Google Classroom"
+        ],
+        "style": "skills"
+      },
+      {
+        "text": "Vocabulary: Membean",
+        "details": [
+          "the 75-question Membean assessment"
+        ],
+        "resources": [
+          "Membean"
+        ],
+        "style": "membean"
+      }
+    ]
+  },
+  "Literature 8 EP": {
+    "updated": "2026-11-27",
+    "file": "",
+    "examTime": "8:40 to 9:50 a.m.",
+    "bring": "Pencils, or blue or black ink pens",
+    "topics": [
+      {
+        "text": "Literary Terms",
+        "details": [
+          "genre, fiction, and nonfiction",
+          "protagonist and antagonist",
+          "static and dynamic characters",
+          "flat and round characters",
+          "situational, verbal, and dramatic irony",
+          "tone and mood"
+        ],
+        "resources": [
+          "Review packet: Literary Terms list",
+          "Notes and handouts on Google Classroom"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Story Grammar",
+        "details": [
+          "point of view and setting",
+          "internal and external conflict",
+          "plot: Exp, BC, RA, C, FA, R",
+          "implied and stated theme"
+        ],
+        "resources": [
+          "Review packet: Story Grammar Elements",
+          "Story grammar handouts on PowerSchool Learning"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Reading New Stories",
+        "details": [
+          "comprehension questions",
+          "discussion questions"
+        ],
+        "resources": [
+          "Review-day practice stories",
+          "Notes and handouts on Google Classroom"
+        ],
+        "style": "reading"
+      },
+      {
+        "text": "Skill Work: Deceptions",
+        "details": [
+          "inference",
+          "main idea (too narrow, too broad)",
+          "sequence",
+          "summarizing and paraphrasing",
+          "antonyms and synonyms"
+        ],
+        "resources": [
+          "Deceptions skill book",
+          "Practice skill lessons on Google Classroom"
+        ],
+        "style": "skills"
+      },
+      {
+        "text": "Vocabulary: Membean",
+        "details": [
+          "the 75-question Membean assessment"
+        ],
+        "resources": [
+          "Membean"
+        ],
+        "style": "membean"
+      }
+    ]
+  },
+  "Literature 8 HP": {
+    "updated": "2026-11-27",
+    "file": "",
+    "examTime": "8:50 to 10 a.m.",
+    "bring": "",
+    "topics": [
+      {
+        "text": "Literary Elements",
+        "details": [
+          "allusion and characterization methods",
+          "dynamic and static characters",
+          "genre, fiction, and nonfiction",
+          "figurative language",
+          "flashback and foreshadowing",
+          "verbal, situational, and dramatic irony",
+          "imagery and suspense",
+          "symbol, tone, and mood"
+        ],
+        "resources": [
+          "Review packet: Literary Elements list",
+          "Notes"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Story Grammar",
+        "details": [
+          "point of view: 1st person, 3rd limited, 3rd omniscient",
+          "setting, protagonist, and antagonist",
+          "internal and external conflicts",
+          "plot and its abbreviations (BC, C, and R matter most)",
+          "implied and stated theme"
+        ],
+        "resources": [
+          "Review packet: Story Grammar Elements",
+          "Notes"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Narrative Patterns",
+        "details": [
+          "comedy",
+          "satire and irony",
+          "romance",
+          "tragedy"
+        ],
+        "resources": [
+          "Review packet: Internal Narrative Patterns",
+          "Notes"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Reading Comprehension",
+        "details": [
+          "multiple-choice questions",
+          "short-answer questions",
+          "the literary terms in the story"
+        ],
+        "resources": [
+          "Review-day practice story",
+          "Notes"
+        ],
+        "style": "reading"
+      },
+      {
+        "text": "Skill Work",
+        "details": [
+          "main ideas (too broad, too narrow)",
+          "inferences",
+          "summarizing and paraphrasing",
+          "the author's approach",
+          "antonyms and synonyms"
+        ],
+        "resources": [
+          "Practice skill lessons with answer keys on PowerSchool Learning",
+          "Skill book lessons from class"
+        ],
+        "style": "skills"
+      },
+      {
+        "text": "Vocabulary: Membean",
+        "details": [
+          "the Membean section (taken before exam day)"
+        ],
+        "resources": [
+          "Membean"
+        ],
+        "style": "membean"
+      }
+    ]
+  },
   "Physical Science 8 CP": {
     "updated": "2026-11-17",
     "file": "",
