@@ -186,7 +186,7 @@
     applyGuide(id) {
       const c = Store.state.classes[id], g = Store.guideFor(id);
       if (!g) return false;
-      c.topics = (g.topics || []).map(t => ({ id: uid(), text: t.text, details: (t.details || []).slice(), resources: (t.resources || []).slice(), part: t.part || "", conf: Number(c.confidence) || 3 }));
+      c.topics = (g.topics || []).map(t => ({ id: uid(), text: t.text, details: (t.details || []).slice(), resources: (t.resources || []).slice(), part: t.part || "", style: t.style || "", conf: Number(c.confidence) || 3 }));
       c.guideFrom = c.course;
       c.guideVersion = g.updated || "";
       return true;
