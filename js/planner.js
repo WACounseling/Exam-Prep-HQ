@@ -267,6 +267,9 @@
       overview = k0 === "reading" ? `First round on ${name}. Practice reading a story you haven't seen, the way the exam will.${partNote}`
         : k0 === "skills" ? `First round on ${name}. Do a practice lesson and learn from every mistake.${partNote}`
         : k0 === "membean" ? `Keep up your Membean training. It's the best way to get ready for the vocabulary section.${partNote}`
+        : k0 === "maps" ? `Map practice. Learn where everything is, from memory.${partNote}`
+        : k0 === "analysis" ? `Skills practice. Read cartoons, charts, and graphs the way the exam will ask.${partNote}`
+        : k0 === "essayprep" ? `Plan your essay now so you can write it quickly and well on exam day.${partNote}`
         : `First round on ${name}. ${fromGuide ? "Use your teacher's materials to build" : "Build"} a study tool you'll use again.${partNote}`;
       const s1 = open(learn);
       const map = {
@@ -281,6 +284,10 @@
         history: [s1, `Make a timeline or cause-and-effect chart for ${what}.`, "Add the key people, places, and dates.", "Explain it out loud from start to finish."],
         science: [s1, `Draw and label the key diagram or process for ${what} from memory.`, "Check it against your notes and fix or color the parts you missed.", "Explain each step out loud."],
         general: [s1, `Write a question and answer for each part of ${what}.`, "Read through them once, then cover the answers and quiz yourself.", "Put a star by anything you missed."],
+        concepts: [s1, `For each of these, write what it is, how it works, and why it matters: ${items.length ? what : name}.`, "Add a real example for each: a court case, a historical event, or something from current events.", "Explain each one out loud in your own words."],
+        maps: [(() => { const m = res.find(r => /map/i.test(r)); return m ? `Open ${/^your /i.test(m) ? lc(m) : "your " + lc(m)}.` : s1; })(), `Label ${items.length ? what : "each place"} on a blank map from memory.`, "Check it against your map and fix mistakes in a different color.", "Redo just the ones you missed until you get them all."],
+        analysis: [s1, "For each political cartoon, list the symbols and what each one stands for.", "Write the cartoonist's main point in one sentence.", "For each chart or graph, write one fact you can read from it and one conclusion you can draw."],
+        essayprep: [s1, `Look at the possible topics${items.length ? `: ${what}` : ""}.`, "For each one, write a thesis and 3 points, each backed by specific names, dates, or facts.", "Explain why each topic matters: its causes and its effects."],
         reading: [s1, "Pick a short story you haven't read before (from review day or one your teacher posted).", `Read it once all the way through. Then answer: ${items.length ? what : "who, what, where, and why"}.`, "Find the protagonist, the conflict, the climax, and the theme.", "Check your answers with your notes and ask your teacher about anything you missed."],
         skills: [s1, "Do one practice skill lesson, start to finish.", "Check your answers with the answer key.", `For each one you missed, figure out why. ${items.length ? `Look closely at ${what}.` : ""}`.trim(), "Ask your teacher about any you still don't get."],
         membean: ["Open Membean.", "Do a full Membean training session.", "Go back over any words it marked as tricky.", "Say each tricky word and its meaning out loud, then use it in a sentence."],
@@ -305,6 +312,10 @@
         history: `Without notes, explain the causes, events, and results for ${what}.`,
         science: `Without notes, explain ${what} step by step, or redraw the diagram.`,
         general: `Without notes, answer your own questions about ${what}.`,
+        concepts: `Without notes, explain ${items.length ? what : name}: what each one is, how it works, and why it matters.`,
+        maps: `Label a blank map of ${items.length ? what : "each region"} without looking, then check it.`,
+        analysis: `Pick a cartoon or chart you haven't studied and explain it out loud: the symbols, the main point, and what it shows.`,
+        essayprep: `Without notes, write a full practice essay on one topic in 20 minutes. Then check it against your notes.`,
         reading: `Read a new short story and answer ${items.length ? what : "the comprehension questions"} without notes.`,
         skills: `Do a new practice skill lesson without looking at the key, then check it.`,
         membean: `Do another Membean training session and focus on the words you keep missing.`,

@@ -7,6 +7,400 @@
    Downloaded 2026-11-20.
    ========================================================================== */
 window.GUIDES = {
+  "Algebra CP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "",
+    "topics": [
+      {
+        "text": "Real Numbers and Solving Equations (1.1-1.3)",
+        "details": [
+          "subsets of real numbers",
+          "solving equations, including no solution and identities"
+        ],
+        "resources": [
+          "Review packet pgs. 3-4",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Literal Equations (1.4)",
+        "details": [],
+        "resources": [
+          "Review packet pg. 4",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Inequalities and Compound Inequalities (1.5-1.6)",
+        "details": [
+          "solving and graphing inequalities",
+          "compound inequalities"
+        ],
+        "resources": [
+          "Review packet pgs. 5-6",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Slope-Intercept and Point-Slope Form (2.1-2.2)",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 7-9",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Standard Form and Parallel and Perpendicular Lines (2.3-2.4)",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 9-11",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Functions and Function Notation (Topic 3)",
+        "details": [
+          "functions and relations",
+          "function notation"
+        ],
+        "resources": [
+          "Review packet pgs. 12-15",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Systems by Graphing (4.1)",
+        "details": [],
+        "resources": [
+          "Review packet pg. 16",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Systems by Substitution (4.2)",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 17, 20",
+          "Substitution step-by-step guide pg. 20",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Systems by Elimination (4.3)",
+        "details": [],
+        "resources": [
+          "Review packet pg. 18",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      }
+    ]
+  },
+  "Algebra EP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "Pencils, erasers, and a calculator",
+    "topics": [
+      {
+        "text": "Topic 1: Solving Equations and Inequalities",
+        "details": [
+          "lessons 1.1 to 1.7"
+        ],
+        "resources": [
+          "Review packet pgs. 3-9",
+          "Notes on Google Classroom",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 2: Linear Equations",
+        "details": [
+          "slope-intercept, point-slope, and standard form",
+          "parallel and perpendicular lines"
+        ],
+        "resources": [
+          "Review packet pgs. 10-13",
+          "Notes on Google Classroom",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 3: Linear Functions",
+        "details": [
+          "functions, domain, and range",
+          "graphs and scatter plots"
+        ],
+        "resources": [
+          "Review packet pgs. 14-16",
+          "Notes on Google Classroom",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 4: Systems of Equations",
+        "details": [
+          "graphing",
+          "substitution",
+          "elimination"
+        ],
+        "resources": [
+          "Review packet pgs. 17-20",
+          "Notes on Google Classroom",
+          "Old quizzes and tests"
+        ]
+      }
+    ]
+  },
+  "Algebra HP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "",
+    "topics": [
+      {
+        "text": "The Real Number System",
+        "details": [
+          "sets of numbers",
+          "always, sometimes, or never"
+        ],
+        "resources": [
+          "Review packet pg. 1",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Solving Equations and Literal Equations",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 1-2",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Inequalities and Absolute Value",
+        "details": [
+          "inequalities and compound inequalities",
+          "absolute value equations"
+        ],
+        "resources": [
+          "Review packet pg. 2",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Slope and Writing Equations of Lines",
+        "details": [],
+        "resources": [
+          "Review packet pg. 3",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Standard Form, Graphing, and Parallel and Perpendicular Lines",
+        "details": [],
+        "resources": [
+          "Review packet pg. 4",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Linear Word Problems",
+        "details": [],
+        "resources": [
+          "Review packet pg. 5",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Functions, Domain, Range, and Function Notation",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 5-6",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Arithmetic Sequences",
+        "details": [],
+        "resources": [
+          "Review packet pg. 6",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Scatter Plots and Lines of Best Fit",
+        "details": [],
+        "resources": [
+          "Review packet pg. 7",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Solving Systems of Equations",
+        "details": [
+          "graphing",
+          "substitution",
+          "elimination",
+          "number of solutions"
+        ],
+        "resources": [
+          "Review packet pgs. 7-9",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Linear Inequalities and Systems of Inequalities",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 9-10",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Word Problems with Systems",
+        "details": [],
+        "resources": [
+          "Review packet pg. 10",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Mixed Practice: All Units",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 11-15",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      }
+    ]
+  },
+  "Civics/Economics 8 HP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "",
+    "topics": [
+      {
+        "text": "Unit 1: The Purpose of Government",
+        "details": [
+          "sovereignty and constitutional government",
+          "the 5 purposes of government",
+          "the 4 features of a state"
+        ],
+        "resources": [
+          "Review packet pg. 2",
+          "Class notes and textbook",
+          "Handouts"
+        ],
+        "style": "concepts"
+      },
+      {
+        "text": "Unit 2: Origins of the Constitution",
+        "details": [
+          "types of government and the principles of democracy",
+          "Federalists, Anti-Federalists, and the Federalist Papers",
+          "the Supremacy Clause and the amendment process"
+        ],
+        "resources": [
+          "Review packet pgs. 3-4",
+          "Class notes and textbook",
+          "Handouts"
+        ],
+        "style": "concepts"
+      },
+      {
+        "text": "Unit 3: The Legislative Branch",
+        "details": [
+          "the House and Senate: terms, census, and reapportionment",
+          "redistricting and gerrymandering",
+          "committees and how a bill becomes law",
+          "the Elastic Clause"
+        ],
+        "resources": [
+          "Review packet pgs. 5-7",
+          "Class notes and textbook",
+          "Handouts"
+        ],
+        "style": "concepts"
+      },
+      {
+        "text": "Unit 4: The Executive Branch",
+        "details": [
+          "requirements, succession, and the Electoral College",
+          "the roles of the president and the cabinet",
+          "executive orders, vetoes, pardons, and executive privilege"
+        ],
+        "resources": [
+          "Review packet pgs. 8-10",
+          "Class notes and textbook",
+          "Handouts"
+        ],
+        "style": "concepts"
+      },
+      {
+        "text": "Unit 5: The Judicial Branch",
+        "details": [
+          "judicial review and the Supreme Court process",
+          "criminal vs. civil trials and burden of proof",
+          "stare decisis, originalism, and a living constitution",
+          "landmark cases like U.S. v. Nixon"
+        ],
+        "resources": [
+          "Review packet pgs. 10-14",
+          "Class notes and textbook",
+          "Handouts"
+        ],
+        "style": "concepts"
+      },
+      {
+        "text": "Political Cartoons and Charts",
+        "details": [
+          "current events: the economy, elections, and world relations"
+        ],
+        "resources": [
+          "Review packet pgs. 15-16",
+          "Class notes and textbook"
+        ],
+        "style": "analysis"
+      },
+      {
+        "text": "Short Answers and Essays",
+        "details": [
+          "the Constitution",
+          "the three branches of government",
+          "citizens' rights and responsibilities"
+        ],
+        "resources": [
+          "Class notes and textbook"
+        ],
+        "style": "essayprep"
+      }
+    ]
+  },
   "English 7 CP": {
     "updated": "2026-11-20",
     "file": "",
@@ -2212,6 +2606,177 @@ window.GUIDES = {
       }
     ]
   },
+  "Physical Science 8 HP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "",
+    "topics": [
+      {
+        "text": "Master Vocabulary",
+        "details": [
+          "process skills and measurement",
+          "forces and motion",
+          "energy and thermal energy",
+          "waves",
+          "electricity and magnetism"
+        ],
+        "resources": [
+          "Review packet pgs. 2-4 (vocabulary lists)",
+          "Notes, labs, and tests"
+        ],
+        "style": "vocab"
+      },
+      {
+        "text": "Variables, Observations, and Inferences",
+        "details": [
+          "independent and dependent variables, constants, and controls",
+          "qualitative vs. quantitative observations",
+          "inferences"
+        ],
+        "resources": [
+          "Review packet pgs. 4-5",
+          "Notes, labs, and tests"
+        ]
+      },
+      {
+        "text": "Data Tables and Graphs",
+        "details": [
+          "tables and graphs with titles, labels, and units",
+          "calculating a mean",
+          "graph relationships"
+        ],
+        "resources": [
+          "Review packet pgs. 5-8",
+          "Notes, labs, and tests"
+        ]
+      },
+      {
+        "text": "Measurement and Metric Conversions",
+        "details": [
+          "SI units and metric prefixes",
+          "dimensional analysis"
+        ],
+        "resources": [
+          "Review packet pgs. 8-9",
+          "Equation and Unit Reference pg. 23",
+          "Notes, labs, and tests"
+        ],
+        "style": "math"
+      },
+      {
+        "text": "Mass, Volume, and Density",
+        "details": [
+          "mass vs. weight",
+          "density problems",
+          "float or sink"
+        ],
+        "resources": [
+          "Review packet pgs. 9-10",
+          "Equation and Unit Reference pg. 23",
+          "Notes, labs, and tests"
+        ],
+        "style": "math"
+      },
+      {
+        "text": "Speed, Velocity, and Acceleration",
+        "details": [
+          "calculations",
+          "distance-time graphs"
+        ],
+        "resources": [
+          "Review packet pgs. 10-11",
+          "Equation and Unit Reference pg. 23",
+          "Notes, labs, and tests"
+        ],
+        "style": "math"
+      },
+      {
+        "text": "Forces and Newton's Laws",
+        "details": [
+          "friction, gravity, and inertia",
+          "net force",
+          "Newton's 3 laws with real examples"
+        ],
+        "resources": [
+          "Review packet pg. 12",
+          "Notes, labs, and tests"
+        ]
+      },
+      {
+        "text": "Energy: Work, Power, Kinetic and Potential",
+        "details": [
+          "work and power problems",
+          "kinetic and potential energy",
+          "energy forms and conservation of energy"
+        ],
+        "resources": [
+          "Review packet pgs. 13-14",
+          "Equation and Unit Reference pg. 23",
+          "Notes, labs, and tests"
+        ],
+        "style": "math"
+      },
+      {
+        "text": "Thermal Energy and Heat Transfer",
+        "details": [
+          "heat vs. temperature",
+          "conduction, convection, and radiation"
+        ],
+        "resources": [
+          "Review packet pgs. 15-16",
+          "Notes, labs, and tests"
+        ]
+      },
+      {
+        "text": "Waves and the Electromagnetic Spectrum",
+        "details": [
+          "transverse and longitudinal waves",
+          "amplitude, frequency, and wavelength",
+          "the electromagnetic spectrum"
+        ],
+        "resources": [
+          "Review packet pgs. 16-18",
+          "Notes, labs, and tests"
+        ]
+      },
+      {
+        "text": "Wave Speed Problems",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 18-19",
+          "Equation and Unit Reference pg. 23",
+          "Notes, labs, and tests"
+        ],
+        "style": "math"
+      },
+      {
+        "text": "Static Electricity and Circuits",
+        "details": [
+          "static charge and electron transfer",
+          "conductors, insulators, and closed circuits",
+          "Ohm's law"
+        ],
+        "resources": [
+          "Review packet pgs. 19-22",
+          "Equation and Unit Reference pg. 23",
+          "Notes, labs, and tests"
+        ]
+      },
+      {
+        "text": "Magnetism and Electromagnets",
+        "details": [
+          "magnetic poles and field lines",
+          "magnetic materials",
+          "making an electromagnet stronger"
+        ],
+        "resources": [
+          "Review packet pgs. 22-23",
+          "Notes, labs, and tests"
+        ]
+      }
+    ]
+  },
   "Physical Science 8 TP": {
     "updated": "2026-11-17",
     "file": "",
@@ -2317,6 +2882,175 @@ window.GUIDES = {
           "Notes",
           "Practice sheets",
           "Old tests and quizzes"
+        ]
+      }
+    ]
+  },
+  "Pre-Algebra EP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "Pencils (calculators are allowed only on marked problems)",
+    "topics": [
+      {
+        "text": "Unit 1: Integers and Rational Numbers",
+        "details": [
+          "integer operations",
+          "fraction and decimal operations",
+          "fractions as decimals"
+        ],
+        "resources": [
+          "Review packet Part A, pgs. 2-3",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Unit 2: Real Numbers, Exponents, and Scientific Notation",
+        "details": [
+          "square and cube roots",
+          "rational vs. irrational numbers",
+          "exponent rules and scientific notation"
+        ],
+        "resources": [
+          "Review packet Part B, pgs. 4-5",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Units 3 & 7: Ratios, Proportions, and Slope",
+        "details": [
+          "unit rates",
+          "proportional relationships (y = kx)",
+          "slope and y-intercept"
+        ],
+        "resources": [
+          "Review packet Part C, pgs. 6-8",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Unit 4: Percents",
+        "details": [
+          "percent of a number and the percent equation",
+          "percent change, sale price, markup, and simple interest"
+        ],
+        "resources": [
+          "Review packet Part D, pgs. 9-10",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Unit 5: Expressions",
+        "details": [
+          "writing and evaluating expressions",
+          "combining like terms and expanding"
+        ],
+        "resources": [
+          "Review packet Part E, pgs. 11-12",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Mixed Review: All Units",
+        "details": [],
+        "resources": [
+          "Review packet Part F, pgs. 13-16",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      }
+    ]
+  },
+  "Pre-Algebra HP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "",
+    "topics": [
+      {
+        "text": "Topic 1: Rational Number Operations",
+        "details": [
+          "integers",
+          "fractions and decimals"
+        ],
+        "resources": [
+          "Review packet pgs. 3-6",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 2: Real Numbers and Exponents",
+        "details": [
+          "rational and irrational numbers",
+          "exponent rules and scientific notation"
+        ],
+        "resources": [
+          "Review packet pgs. 7-11",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 3: Proportional Relationships",
+        "details": [
+          "unit rates",
+          "proportional tables and graphs"
+        ],
+        "resources": [
+          "Review packet pgs. 12-15",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 4: Percent Problems",
+        "details": [
+          "percent of a number and the percent equation",
+          "percent change, markup, and interest"
+        ],
+        "resources": [
+          "Review packet pgs. 16-21",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 5: Equivalent Expressions",
+        "details": [
+          "combining like terms",
+          "the distributive property and factoring"
+        ],
+        "resources": [
+          "Review packet pgs. 22-27",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 6: Equations and Inequalities",
+        "details": [
+          "multi-step equations",
+          "inequalities"
+        ],
+        "resources": [
+          "Review packet pgs. 28-33",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Honors Applications: Mixed Problems",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 34-36",
+          "Notes",
+          "Old quizzes and tests"
         ]
       }
     ]
@@ -2833,6 +3567,712 @@ window.GUIDES = {
           "Practice sheets",
           "Old tests and quizzes"
         ]
+      }
+    ]
+  },
+  "Social Studies 7 CP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "",
+    "topics": [
+      {
+        "text": "Introductory Unit: Culture",
+        "details": [
+          "the 7 elements of culture"
+        ],
+        "resources": [
+          "Review packet: Introductory Unit section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Lesson 1: The Fall of Rome",
+        "details": [
+          "Roman contributions like aqueducts and philosophy",
+          "Constantine",
+          "reasons for the fall of Rome"
+        ],
+        "resources": [
+          "Review packet: Lesson 1 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 2: Charlemagne and Feudalism",
+        "details": [
+          "Christianity and Charlemagne",
+          "feudalism and why it began",
+          "the decline of feudalism"
+        ],
+        "resources": [
+          "Review packet: Lesson 2 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 3: The Church and the Crusades",
+        "details": [
+          "the Roman Catholic Church and clergy",
+          "pilgrimages and Thomas Becket",
+          "the Crusades"
+        ],
+        "resources": [
+          "Review packet: Lesson 3 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 4: Life in Medieval Towns",
+        "details": [
+          "guilds and apprentices",
+          "life for non-Christians",
+          "trials by combat and ordeal, and punishments"
+        ],
+        "resources": [
+          "Review packet: Lesson 4 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 5: Kings and the Magna Carta",
+        "details": [
+          "King Henry II and King John",
+          "the Magna Carta",
+          "habeas corpus"
+        ],
+        "resources": [
+          "Review packet: Lesson 5 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 6: The Byzantine Empire",
+        "details": [
+          "Constantinople",
+          "Justinian I",
+          "the Byzantine Empire"
+        ],
+        "resources": [
+          "Review packet: Lesson 6 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 7: The Origins of Islam",
+        "details": [
+          "Muhammad and Mecca",
+          "polytheism and monotheism"
+        ],
+        "resources": [
+          "Review packet: Lesson 7 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 8: Beliefs and Practices of Islam",
+        "details": [
+          "the 5 Pillars of Islam",
+          "mosques"
+        ],
+        "resources": [
+          "Review packet: Lesson 8 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 9: Muslim Innovations",
+        "details": [
+          "adaptation and innovation",
+          "cultural diffusion",
+          "Ibn Sina and other scholars"
+        ],
+        "resources": [
+          "Review packet: Lesson 9 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Maps",
+        "details": [
+          "Europe",
+          "the Middle East",
+          "the World"
+        ],
+        "resources": [
+          "Your class maps",
+          "Notes and class readings"
+        ],
+        "style": "maps"
+      },
+      {
+        "text": "Political Cartoons, Charts, and Graphs",
+        "details": [],
+        "resources": [
+          "Review packet: Political Cartoon Practice section",
+          "Old tests and quizzes"
+        ],
+        "style": "analysis"
+      },
+      {
+        "text": "Essay Practice",
+        "details": [
+          "the causes and effects of major events",
+          "why key people and events matter"
+        ],
+        "resources": [
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "essayprep"
+      }
+    ]
+  },
+  "Social Studies 7 EP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "",
+    "topics": [
+      {
+        "text": "Introductory Unit: Culture",
+        "details": [
+          "the 7 elements of culture"
+        ],
+        "resources": [
+          "Review packet: Introductory Unit section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Lesson 1: The Fall of Rome",
+        "details": [
+          "Roman contributions like aqueducts and philosophy",
+          "Constantine",
+          "reasons for the fall of Rome"
+        ],
+        "resources": [
+          "Review packet: Lesson 1 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 2: Charlemagne and Feudalism",
+        "details": [
+          "Christianity and Charlemagne",
+          "feudalism and why it began",
+          "the decline of feudalism"
+        ],
+        "resources": [
+          "Review packet: Lesson 2 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 3: The Church and the Crusades",
+        "details": [
+          "the Roman Catholic Church and clergy",
+          "pilgrimages and Thomas Becket",
+          "the Crusades"
+        ],
+        "resources": [
+          "Review packet: Lesson 3 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 4: Life in Medieval Towns",
+        "details": [
+          "guilds and apprentices",
+          "life for non-Christians",
+          "trials by combat and ordeal, and punishments"
+        ],
+        "resources": [
+          "Review packet: Lesson 4 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 5: Kings and the Magna Carta",
+        "details": [
+          "King Henry II and King John",
+          "the Magna Carta",
+          "habeas corpus"
+        ],
+        "resources": [
+          "Review packet: Lesson 5 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 6: The Byzantine Empire",
+        "details": [
+          "Constantinople",
+          "Justinian I",
+          "the Byzantine Empire"
+        ],
+        "resources": [
+          "Review packet: Lesson 6 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 7: The Origins of Islam",
+        "details": [
+          "Muhammad and Mecca",
+          "polytheism and monotheism"
+        ],
+        "resources": [
+          "Review packet: Lesson 7 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 8: Beliefs and Practices of Islam",
+        "details": [
+          "the 5 Pillars of Islam",
+          "mosques"
+        ],
+        "resources": [
+          "Review packet: Lesson 8 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 9: Muslim Innovations",
+        "details": [
+          "adaptation and innovation",
+          "cultural diffusion",
+          "Ibn Sina and other scholars"
+        ],
+        "resources": [
+          "Review packet: Lesson 9 section",
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Maps",
+        "details": [
+          "Europe",
+          "the Middle East",
+          "the World"
+        ],
+        "resources": [
+          "Your class maps",
+          "Notes and class readings"
+        ],
+        "style": "maps"
+      },
+      {
+        "text": "Political Cartoons, Charts, and Graphs",
+        "details": [],
+        "resources": [
+          "Review packet: Political Cartoon Practice section",
+          "Old tests and quizzes"
+        ],
+        "style": "analysis"
+      },
+      {
+        "text": "Essay Practice",
+        "details": [
+          "the causes and effects of major events",
+          "why key people and events matter"
+        ],
+        "resources": [
+          "Notes and class readings",
+          "Old tests and quizzes"
+        ],
+        "style": "essayprep"
+      }
+    ]
+  },
+  "Social Studies 7 HP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "",
+    "topics": [
+      {
+        "text": "Unit 0: Introductory Unit",
+        "details": [
+          "introductory vocabulary"
+        ],
+        "resources": [
+          "Review packet: Unit 0 section",
+          "Interactive notebook",
+          "Vocab cards",
+          "Past quizzes and tests"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Lesson 1: The Legacy of the Roman Empire",
+        "details": [
+          "how Rome's contributions shape modern societies"
+        ],
+        "resources": [
+          "Review packet: Lesson 1 section",
+          "Interactive notebook",
+          "Vocab cards",
+          "Past quizzes and tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 2: The Development of Feudalism",
+        "details": [
+          "how feudalism kept order in medieval Europe"
+        ],
+        "resources": [
+          "Review packet: Lesson 2 section",
+          "Interactive notebook",
+          "Vocab cards",
+          "Past quizzes and tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 3: The Roman Catholic Church",
+        "details": [
+          "how much the Church influenced medieval life"
+        ],
+        "resources": [
+          "Review packet: Lesson 3 section",
+          "Interactive notebook",
+          "Vocab cards",
+          "Past quizzes and tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 4: Life in Medieval Towns",
+        "details": [
+          "daily life in medieval European towns"
+        ],
+        "resources": [
+          "Review packet: Lesson 4 section",
+          "Interactive notebook",
+          "Vocab cards",
+          "Past quizzes and tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 5: The Decline of Feudalism",
+        "details": [
+          "the events that ended feudalism"
+        ],
+        "resources": [
+          "Review packet: Lesson 5 section",
+          "Interactive notebook",
+          "Vocab cards",
+          "Past quizzes and tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 6: The Byzantine Empire",
+        "details": [
+          "how the Byzantine Empire and its church developed"
+        ],
+        "resources": [
+          "Review packet: Lesson 6 section",
+          "Interactive notebook",
+          "Vocab cards",
+          "Past quizzes and tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 7: The Origins and Spread of Islam",
+        "details": [
+          "how Islam began and spread"
+        ],
+        "resources": [
+          "Review packet: Lesson 7 section",
+          "Interactive notebook",
+          "Vocab cards",
+          "Past quizzes and tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 8: The Beliefs and Practices of Islam",
+        "details": [
+          "how Islam's beliefs and practices shape Muslims' lives"
+        ],
+        "resources": [
+          "Review packet: Lesson 8 section",
+          "Interactive notebook",
+          "Vocab cards",
+          "Past quizzes and tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 9: Muslim Innovations and Adaptations",
+        "details": [
+          "innovations and adaptations of medieval Muslims"
+        ],
+        "resources": [
+          "Review packet: Lesson 9 section",
+          "Interactive notebook",
+          "Vocab cards",
+          "Past quizzes and tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 10: From Crusades to New Muslim Empires",
+        "details": [
+          "how the Crusades affected Christians, Muslims, and Jews"
+        ],
+        "resources": [
+          "Review packet: Lesson 10 section",
+          "Interactive notebook",
+          "Vocab cards",
+          "Past quizzes and tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Maps",
+        "details": [
+          "the World",
+          "Europe",
+          "the spread of Islam"
+        ],
+        "resources": [
+          "Review packet: Map section",
+          "Interactive notebook"
+        ],
+        "style": "maps"
+      },
+      {
+        "text": "Political Cartoons, Charts, and Graphs",
+        "details": [],
+        "resources": [
+          "Review packet: Analysis of Political Cartoon Practice section",
+          "Past quizzes and tests"
+        ],
+        "style": "analysis"
+      },
+      {
+        "text": "Short Answer Practice",
+        "details": [
+          "each lesson's big question (its Lesson Objective)"
+        ],
+        "resources": [
+          "Review packet: Lesson Objectives",
+          "Interactive notebook"
+        ],
+        "style": "essayprep"
+      }
+    ]
+  },
+  "Social Studies 7 TP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "",
+    "topics": [
+      {
+        "text": "Introduction Vocabulary",
+        "details": [
+          "culture and cultural diffusion",
+          "monotheism and polytheism",
+          "ethnocentrism and intolerance",
+          "BCE and CE"
+        ],
+        "resources": [
+          "Review packet pg. 2",
+          "Binder notes and PowerPoints",
+          "Quizlet and Kahoots on Veracross",
+          "Old tests"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Lesson 1: The Legacy of the Roman Empire",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 2-3",
+          "Textbook Lesson Summary pg. 15",
+          "Binder notes and PowerPoints",
+          "Quizlet and Kahoots on Veracross",
+          "Old tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 2: The Development of Feudalism",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 3-4",
+          "Textbook Lesson Summary pg. 27",
+          "Binder notes and PowerPoints",
+          "Quizlet and Kahoots on Veracross",
+          "Old tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 3: The Roman Catholic Church",
+        "details": [],
+        "resources": [
+          "Review packet pg. 4",
+          "Textbook Lesson Summary pg. 39",
+          "Binder notes and PowerPoints",
+          "Quizlet and Kahoots on Veracross",
+          "Old tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 4: Life in Medieval Towns",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 6-7",
+          "Textbook Lesson Summary pg. 49",
+          "Binder notes and PowerPoints",
+          "Quizlet and Kahoots on Veracross",
+          "Old tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 5: The Decline of Feudalism",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 7-8",
+          "Textbook Lesson Summary pg. 57",
+          "Binder notes and PowerPoints",
+          "Quizlet and Kahoots on Veracross",
+          "Old tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 6: The Byzantine Empire",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 5-6",
+          "Textbook Lesson Summary pg. 69",
+          "Binder notes and PowerPoints",
+          "Quizlet and Kahoots on Veracross",
+          "Old tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 7: The Origins and Spread of Islam",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 8-9",
+          "Textbook Lesson Summary pg. 89",
+          "Binder notes and PowerPoints",
+          "Quizlet and Kahoots on Veracross",
+          "Old tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 8: Learning About World Religions: Islam",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 9-10",
+          "Textbook Lesson Summary pg. 101",
+          "Binder notes and PowerPoints",
+          "Quizlet and Kahoots on Veracross",
+          "Old tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 9: Muslim Innovations",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 10-11",
+          "Textbook Lesson Summary pg. 115",
+          "Binder notes and PowerPoints",
+          "Quizlet and Kahoots on Veracross",
+          "Old tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Lesson 10: From the Crusades to New Muslim Empires",
+        "details": [],
+        "resources": [
+          "Review packet pgs. 11-12",
+          "Textbook Lesson Summary pg. 131",
+          "Binder notes and PowerPoints",
+          "Quizlet and Kahoots on Veracross",
+          "Old tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Maps",
+        "details": [
+          "the map and map key in your packet"
+        ],
+        "resources": [
+          "Review packet pgs. 13-14",
+          "Binder notes and PowerPoints"
+        ],
+        "style": "maps"
+      },
+      {
+        "text": "Essay Practice",
+        "details": [
+          "the 2 essay choices your teacher gives you"
+        ],
+        "resources": [
+          "Review packet (essay notes) pg. 1",
+          "Binder notes and PowerPoints"
+        ],
+        "style": "essayprep"
       }
     ]
   },
@@ -3429,6 +4869,340 @@ window.GUIDES = {
           "F": "2026-12-10",
           "G": "2026-12-10"
         }
+      }
+    ]
+  },
+  "U.S. History 8 CP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "",
+    "topics": [
+      {
+        "text": "Exploration and the Colonies",
+        "details": [
+          "reasons for European exploration",
+          "explorers like Columbus, da Gama, Cortés, and Pizarro",
+          "the Columbian Exchange"
+        ],
+        "resources": [
+          "Review packet: Introduction, Modules 2 & 3 section",
+          "Notes and class discussions",
+          "Previous tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "The 13 Colonies",
+        "details": [
+          "Jamestown and the Mayflower Compact",
+          "cash crops, indentured servants, and the Middle Passage",
+          "the New England, Middle, and Southern colonies"
+        ],
+        "resources": [
+          "Review packet: Introduction, Modules 2 & 3 section",
+          "Notes and class discussions",
+          "Previous tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Colonial Society and the French and Indian War",
+        "details": [
+          "mercantilism and the Navigation Acts",
+          "the Great Awakening and the Enlightenment",
+          "the French and Indian War and the Proclamation of 1763"
+        ],
+        "resources": [
+          "Review packet: Introduction, Modules 2 & 3 section",
+          "Notes and class discussions",
+          "Previous tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Module 4: The American Revolution",
+        "details": [
+          "British taxes and the causes of the Revolution",
+          "the Declaration of Independence",
+          "key battles from Lexington and Concord to Yorktown",
+          "key people and the Treaty of Paris"
+        ],
+        "resources": [
+          "Review packet: Module 4 section",
+          "Notes and class discussions",
+          "Previous tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Modules 5 & 6: Forming the Government",
+        "details": [
+          "the Articles of Confederation and Shays' Rebellion",
+          "the Constitutional Convention and its compromises",
+          "federalism, checks and balances, and ratification",
+          "the Bill of Rights"
+        ],
+        "resources": [
+          "Review packet: Modules 5 & 6 section",
+          "Notes and class discussions",
+          "Previous tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Module 7: Launching a New Nation",
+        "details": [
+          "Washington's presidency and Alexander Hamilton",
+          "John Adams and the Alien and Sedition Acts",
+          "Jefferson, the Louisiana Purchase, and Lewis and Clark"
+        ],
+        "resources": [
+          "Review packet: Module 7 section",
+          "Notes and class discussions",
+          "Previous tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Map of the United States",
+        "details": [
+          "the United States map"
+        ],
+        "resources": [
+          "Your class maps"
+        ],
+        "style": "maps"
+      },
+      {
+        "text": "Charts, Graphs, Readings, and Cartoons",
+        "details": [],
+        "resources": [
+          "Previous tests",
+          "Notes and class discussions"
+        ],
+        "style": "analysis"
+      },
+      {
+        "text": "Essay Practice",
+        "details": [
+          "the colonial regions: Southern, Middle, and New England",
+          "the Constitutional Convention",
+          "the causes of the Revolutionary War"
+        ],
+        "resources": [
+          "Review packet: Essay section",
+          "Notes and class discussions"
+        ],
+        "style": "essayprep"
+      }
+    ]
+  },
+  "U.S. History 8 EP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "",
+    "topics": [
+      {
+        "text": "Exploration and the Colonies",
+        "details": [
+          "reasons for European exploration",
+          "explorers like Columbus, da Gama, Cortés, and Pizarro",
+          "the Columbian Exchange"
+        ],
+        "resources": [
+          "Review packet: Introduction, Modules 2 & 3 section",
+          "Notes and class discussions",
+          "Previous tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "The 13 Colonies",
+        "details": [
+          "Jamestown and the Mayflower Compact",
+          "cash crops, indentured servants, and the Middle Passage",
+          "the New England, Middle, and Southern colonies"
+        ],
+        "resources": [
+          "Review packet: Introduction, Modules 2 & 3 section",
+          "Notes and class discussions",
+          "Previous tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Colonial Society and the French and Indian War",
+        "details": [
+          "mercantilism and the Navigation Acts",
+          "the Great Awakening and the Enlightenment",
+          "the French and Indian War and the Proclamation of 1763"
+        ],
+        "resources": [
+          "Review packet: Introduction, Modules 2 & 3 section",
+          "Notes and class discussions",
+          "Previous tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Module 4: The American Revolution",
+        "details": [
+          "British taxes and the causes of the Revolution",
+          "the Declaration of Independence",
+          "key battles from Lexington and Concord to Yorktown",
+          "key people and the Treaty of Paris"
+        ],
+        "resources": [
+          "Review packet: Module 4 section",
+          "Notes and class discussions",
+          "Previous tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Modules 5 & 6: Forming the Government",
+        "details": [
+          "the Articles of Confederation and Shays' Rebellion",
+          "the Constitutional Convention and its compromises",
+          "federalism, checks and balances, and ratification",
+          "the Bill of Rights"
+        ],
+        "resources": [
+          "Review packet: Modules 5 & 6 section",
+          "Notes and class discussions",
+          "Previous tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Module 7: Launching a New Nation",
+        "details": [
+          "Washington's presidency and Alexander Hamilton",
+          "John Adams and the Alien and Sedition Acts",
+          "Jefferson, the Louisiana Purchase, and Lewis and Clark"
+        ],
+        "resources": [
+          "Review packet: Module 7 section",
+          "Notes and class discussions",
+          "Previous tests"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Map of the United States",
+        "details": [
+          "the United States map"
+        ],
+        "resources": [
+          "Your class maps"
+        ],
+        "style": "maps"
+      },
+      {
+        "text": "Charts, Graphs, Readings, and Cartoons",
+        "details": [],
+        "resources": [
+          "Previous tests",
+          "Notes and class discussions"
+        ],
+        "style": "analysis"
+      },
+      {
+        "text": "Essay Practice",
+        "details": [
+          "the colonial regions: Southern, Middle, and New England",
+          "the Constitutional Convention",
+          "the causes of the Revolutionary War"
+        ],
+        "resources": [
+          "Review packet: Essay section",
+          "Notes and class discussions"
+        ],
+        "style": "essayprep"
+      }
+    ]
+  },
+  "U.S. History 8 TP": {
+    "updated": "2026-11-30",
+    "file": "",
+    "examTime": "",
+    "bring": "",
+    "topics": [
+      {
+        "text": "Module 3: The Colonies",
+        "details": [
+          "colonial life and the colonial regions"
+        ],
+        "resources": [
+          "Review packet pgs. 2-3",
+          "Old tests",
+          "Binder notes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Module 4: The Road to Independence",
+        "details": [
+          "Great Britain raises taxes",
+          "declaring independence",
+          "the struggle for liberty and independence"
+        ],
+        "resources": [
+          "Review packet pgs. 3-4",
+          "Old tests",
+          "Binder notes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Modules 5 & 6: The Constitution",
+        "details": [
+          "the Articles of Confederation",
+          "the structure of the government",
+          "the Bill of Rights"
+        ],
+        "resources": [
+          "Review packet pgs. 5-6",
+          "Textbook pgs. 232-233 (the U.S. Constitution)",
+          "Old tests",
+          "Binder notes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Module 7: Adams and Jefferson",
+        "details": [
+          "John Adams' presidency",
+          "Jefferson becomes president"
+        ],
+        "resources": [
+          "Review packet pgs. 6-7",
+          "Old tests",
+          "Binder notes"
+        ],
+        "style": "history"
+      },
+      {
+        "text": "Political Cartoons",
+        "details": [],
+        "resources": [
+          "Review packet pg. 8",
+          "Old tests"
+        ],
+        "style": "analysis"
+      },
+      {
+        "text": "Essay Practice",
+        "details": [
+          "the big ideas from Modules 3 to 7"
+        ],
+        "resources": [
+          "Review packet (essay notes) pg. 1",
+          "Binder notes"
+        ],
+        "style": "essayprep"
       }
     ]
   }
