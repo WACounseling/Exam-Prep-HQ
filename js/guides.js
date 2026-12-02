@@ -4,7 +4,7 @@
 
    Don't edit this by hand: open admin.html on your site, add or update guides,
    then download the new guides.js and upload it here (replacing this file).
-   Downloaded 2026-11-20.
+   Downloaded 2026-12-02.
    ========================================================================== */
 window.GUIDES = {
   "Algebra CP": {
@@ -163,7 +163,7 @@ window.GUIDES = {
     ]
   },
   "Algebra HP": {
-    "updated": "2026-11-30",
+    "updated": "2026-12-02",
     "file": "",
     "examTime": "",
     "bring": "",
@@ -171,8 +171,9 @@ window.GUIDES = {
       {
         "text": "The Real Number System",
         "details": [
-          "sets of numbers",
-          "always, sometimes, or never"
+          "sets of numbers (#1)",
+          "examples, or \"impossible\" (#2)",
+          "always, sometimes, or never (#3)"
         ],
         "resources": [
           "Review packet pg. 1",
@@ -182,7 +183,12 @@ window.GUIDES = {
       },
       {
         "text": "Solving Equations and Literal Equations",
-        "details": [],
+        "details": [
+          "multistep equations, including no solution or infinitely many (#4-9)",
+          "comparing two plans (#10)",
+          "literal equations (#11-13)",
+          "mixture problems (#21)"
+        ],
         "resources": [
           "Review packet pgs. 1-2",
           "Notes",
@@ -192,8 +198,10 @@ window.GUIDES = {
       {
         "text": "Inequalities and Absolute Value",
         "details": [
-          "inequalities and compound inequalities",
-          "absolute value equations"
+          "solving and graphing inequalities (#14-15)",
+          "compound inequalities (#16-17)",
+          "finding the mistake (#18)",
+          "absolute value equations (#19-20)"
         ],
         "resources": [
           "Review packet pg. 2",
@@ -203,7 +211,10 @@ window.GUIDES = {
       },
       {
         "text": "Slope and Writing Equations of Lines",
-        "details": [],
+        "details": [
+          "slope from two points or a table (#22-26)",
+          "slope-intercept and point-slope form (#27-31)"
+        ],
         "resources": [
           "Review packet pg. 3",
           "Notes",
@@ -212,7 +223,11 @@ window.GUIDES = {
       },
       {
         "text": "Standard Form, Graphing, and Parallel and Perpendicular Lines",
-        "details": [],
+        "details": [
+          "standard form and intercepts (#32-33)",
+          "graphing lines (#34-35)",
+          "parallel and perpendicular lines (#36-38)"
+        ],
         "resources": [
           "Review packet pg. 4",
           "Notes",
@@ -221,7 +236,9 @@ window.GUIDES = {
       },
       {
         "text": "Linear Word Problems",
-        "details": [],
+        "details": [
+          "writing and using linear equations (#39-40)"
+        ],
         "resources": [
           "Review packet pg. 5",
           "Notes",
@@ -230,7 +247,10 @@ window.GUIDES = {
       },
       {
         "text": "Functions, Domain, Range, and Function Notation",
-        "details": [],
+        "details": [
+          "functions, domain, and range (#41-46)",
+          "function notation (#47-51)"
+        ],
         "resources": [
           "Review packet pgs. 5-6",
           "Notes",
@@ -239,7 +259,9 @@ window.GUIDES = {
       },
       {
         "text": "Arithmetic Sequences",
-        "details": [],
+        "details": [
+          "recursive and explicit formulas (#52-58)"
+        ],
         "resources": [
           "Review packet pg. 6",
           "Notes",
@@ -248,7 +270,9 @@ window.GUIDES = {
       },
       {
         "text": "Scatter Plots and Lines of Best Fit",
-        "details": [],
+        "details": [
+          "associations and lines of best fit (#59-61)"
+        ],
         "resources": [
           "Review packet pg. 7",
           "Notes",
@@ -258,10 +282,10 @@ window.GUIDES = {
       {
         "text": "Solving Systems of Equations",
         "details": [
-          "graphing",
-          "substitution",
-          "elimination",
-          "number of solutions"
+          "checking solutions and number of solutions (#62-63)",
+          "graphing (#64-65)",
+          "substitution (#66-68)",
+          "elimination (#69-73)"
         ],
         "resources": [
           "Review packet pgs. 7-9",
@@ -271,7 +295,11 @@ window.GUIDES = {
       },
       {
         "text": "Linear Inequalities and Systems of Inequalities",
-        "details": [],
+        "details": [
+          "solid or dashed line, shade above or below (#74)",
+          "graphing inequalities (#75-76)",
+          "systems of inequalities (#77-78)"
+        ],
         "resources": [
           "Review packet pgs. 9-10",
           "Notes",
@@ -280,7 +308,9 @@ window.GUIDES = {
       },
       {
         "text": "Word Problems with Systems",
-        "details": [],
+        "details": [
+          "writing and solving systems (#79-81)"
+        ],
         "resources": [
           "Review packet pg. 10",
           "Notes",
@@ -289,7 +319,11 @@ window.GUIDES = {
       },
       {
         "text": "Mixed Practice: All Units",
-        "details": [],
+        "details": [
+          "mixed problems 82-96 (pgs. 11-12)",
+          "mixed problems 97-110 (pgs. 13-14)",
+          "mixed problems 111-117 (pg. 15)"
+        ],
         "resources": [
           "Review packet pgs. 11-15",
           "Notes",
@@ -2967,7 +3001,7 @@ window.GUIDES = {
     ]
   },
   "Pre-Algebra HP": {
-    "updated": "2026-11-30",
+    "updated": "2026-12-02",
     "file": "",
     "examTime": "",
     "bring": "",
@@ -2975,23 +3009,29 @@ window.GUIDES = {
       {
         "text": "Topic 1: Rational Number Operations",
         "details": [
-          "integers",
-          "fractions and decimals"
+          "absolute value (#1-3)",
+          "integer word problems (#4-6)",
+          "fractions, mixed numbers, and decimals (#7-12)",
+          "complex fractions (#13-15)"
         ],
         "resources": [
-          "Review packet pgs. 3-6",
+          "Review packet pgs. 2-4",
+          "Workbook sections 1.1-1.9",
           "Notes",
           "Old quizzes and tests"
         ]
       },
       {
-        "text": "Topic 2: Real Numbers and Exponents",
+        "text": "Topic 2: Real Numbers, Exponents, and Scientific Notation",
         "details": [
-          "rational and irrational numbers",
-          "exponent rules and scientific notation"
+          "classifying real numbers (#16-18)",
+          "square roots and cube roots (#19-24)",
+          "exponent properties (#25-30)",
+          "scientific notation (#31-36)"
         ],
         "resources": [
-          "Review packet pgs. 7-11",
+          "Review packet pgs. 5-8",
+          "Workbook sections 2.2-2.10",
           "Notes",
           "Old quizzes and tests"
         ]
@@ -2999,11 +3039,14 @@ window.GUIDES = {
       {
         "text": "Topic 3: Proportional Relationships",
         "details": [
-          "unit rates",
-          "proportional tables and graphs"
+          "proportional tables and the constant of proportionality (#37-42)",
+          "writing y = kx (#43-45)",
+          "constant of proportionality from a graph (#46-48)",
+          "solving proportions (#49-51)"
         ],
         "resources": [
-          "Review packet pgs. 12-15",
+          "Review packet pgs. 8-11",
+          "Workbook sections 3.3-3.6",
           "Notes",
           "Old quizzes and tests"
         ]
@@ -3011,11 +3054,14 @@ window.GUIDES = {
       {
         "text": "Topic 4: Percent Problems",
         "details": [
-          "percent of a number and the percent equation",
-          "percent change, markup, and interest"
+          "the percent equation (#52-54)",
+          "percent change and percent error (#55-60)",
+          "tips, markups, and discounts with sales tax (#61-69)",
+          "simple interest (#70-72)"
         ],
         "resources": [
-          "Review packet pgs. 16-21",
+          "Review packet pgs. 12-15",
+          "Workbook sections 4.3-4.6",
           "Notes",
           "Old quizzes and tests"
         ]
@@ -3023,11 +3069,14 @@ window.GUIDES = {
       {
         "text": "Topic 5: Equivalent Expressions",
         "details": [
-          "combining like terms",
-          "the distributive property and factoring"
+          "writing expressions and combining like terms (#73-78)",
+          "evaluating expressions (#79-81)",
+          "distributing and factoring (#82-90)",
+          "perimeter and equivalent expressions (#91-96)"
         ],
         "resources": [
-          "Review packet pgs. 22-27",
+          "Review packet pgs. 15-19",
+          "Workbook sections 5.3-5.8",
           "Notes",
           "Old quizzes and tests"
         ]
@@ -3035,20 +3084,27 @@ window.GUIDES = {
       {
         "text": "Topic 6: Equations and Inequalities",
         "details": [
-          "multi-step equations",
-          "inequalities"
+          "writing and solving two-step equations (#97-102)",
+          "distributive property and multistep equations (#103-108)",
+          "writing inequalities and finding mistakes (#109-114)",
+          "solving and graphing multistep inequalities (#115-117)"
         ],
         "resources": [
-          "Review packet pgs. 28-33",
+          "Review packet pgs. 19-23",
+          "Workbook sections 6.1-6.7",
           "Notes",
           "Old quizzes and tests"
         ]
       },
       {
-        "text": "Honors Applications: Mixed Problems",
-        "details": [],
+        "text": "Part 2: Mixed Review",
+        "details": [
+          "mixed problems 1-28 (pgs. 24-28)",
+          "mixed problems 29-50 (pgs. 29-32)",
+          "mixed problems 51-78 (pgs. 33-36)"
+        ],
         "resources": [
-          "Review packet pgs. 34-36",
+          "Review packet Part 2, pgs. 24-36",
           "Notes",
           "Old quizzes and tests"
         ]
