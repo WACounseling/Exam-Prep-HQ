@@ -405,7 +405,8 @@
     kept.forEach(s => {
       const match = tasks.find(t => !t.done && t.classId === s.classId && t.topicId === s.topicId && sameKind(t, s));
       if (match) { match.done = true; match.doneDate = s.date; }
-      else if (!s.done && !s.folded) orphans.add(s);   // a moved session whose topic is gone
+      // A moved session whose topic is gone. (The kickoff and full practice sessions aren't topics.)
+      else if (!s.done && !s.folded && s.kind !== "gear" && s.kind !== "fulltest") orphans.add(s);
       if (!s.done && !s.folded) return;
       // A combined focus review also covered a second topic.
       [].concat(s.combinedWith || []).forEach(id => {
