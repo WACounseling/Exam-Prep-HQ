@@ -4,7 +4,7 @@
 
    Don't edit this by hand: open admin.html on your site, add or update guides,
    then download the new guides.js and upload it here (replacing this file).
-   Downloaded 2026-12-02.
+   Downloaded 2026-12-03.
    ========================================================================== */
 window.GUIDES = {
   "Algebra CP": {
@@ -2180,6 +2180,79 @@ window.GUIDES = {
       }
     ]
   },
+  "Literature 7 TP": {
+    "updated": "2026-12-03",
+    "file": "",
+    "examTime": "8:40 to 9:50 a.m.",
+    "bring": "Pencils, or blue or black ink pens",
+    "topics": [
+      {
+        "text": "Literary Terms",
+        "details": [
+          "genre, fiction, and nonfiction",
+          "protagonist and antagonist",
+          "static and dynamic characters",
+          "tone and mood"
+        ],
+        "resources": [
+          "Review packet: Literary Terms list",
+          "Notes and handouts on Google Classroom"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Story Grammar",
+        "details": [
+          "point of view and setting",
+          "internal and external conflict",
+          "plot: Exp, BC, RA, C, FA, R",
+          "implied and stated theme"
+        ],
+        "resources": [
+          "Review packet: Story Grammar Elements",
+          "Story grammar handouts on PowerSchool Learning"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Reading New Stories",
+        "details": [
+          "comprehension questions",
+          "discussion questions"
+        ],
+        "resources": [
+          "Review-day practice stories",
+          "Notes and handouts on Google Classroom"
+        ],
+        "style": "reading"
+      },
+      {
+        "text": "Skill Work: Daredevils",
+        "details": [
+          "inference",
+          "main idea (too narrow, too broad)",
+          "sequence",
+          "summarizing and paraphrasing",
+          "antonyms and synonyms"
+        ],
+        "resources": [
+          "Daredevils skill book",
+          "Practice skill lessons on Google Classroom"
+        ],
+        "style": "skills"
+      },
+      {
+        "text": "Vocabulary: Membean",
+        "details": [
+          "the 50-question Membean assessment"
+        ],
+        "resources": [
+          "Membean"
+        ],
+        "style": "membean"
+      }
+    ]
+  },
   "Literature 8 CP": {
     "updated": "2026-11-27",
     "file": "",
@@ -2415,6 +2488,81 @@ window.GUIDES = {
         "text": "Vocabulary: Membean",
         "details": [
           "the Membean section (taken before exam day)"
+        ],
+        "resources": [
+          "Membean"
+        ],
+        "style": "membean"
+      }
+    ]
+  },
+  "Literature 8 TP": {
+    "updated": "2026-12-03",
+    "file": "",
+    "examTime": "8:40 to 9:50 a.m.",
+    "bring": "Pencils, or blue or black ink pens",
+    "topics": [
+      {
+        "text": "Literary Terms",
+        "details": [
+          "genre, fiction, and nonfiction",
+          "protagonist and antagonist",
+          "static and dynamic characters",
+          "flat and round characters",
+          "situational, verbal, and dramatic irony",
+          "tone and mood"
+        ],
+        "resources": [
+          "Review packet: Literary Terms list",
+          "Notes and handouts on Google Classroom"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Story Grammar",
+        "details": [
+          "point of view and setting",
+          "internal and external conflict",
+          "plot: Exp, BC, RA, C, FA, R",
+          "implied and stated theme"
+        ],
+        "resources": [
+          "Review packet: Story Grammar Elements",
+          "Story grammar handouts on PowerSchool Learning"
+        ],
+        "style": "devices"
+      },
+      {
+        "text": "Reading New Stories",
+        "details": [
+          "comprehension questions",
+          "discussion questions"
+        ],
+        "resources": [
+          "Review-day practice stories",
+          "Notes and handouts on Google Classroom"
+        ],
+        "style": "reading"
+      },
+      {
+        "text": "Skill Work: Deceptions",
+        "details": [
+          "inference",
+          "main idea (too narrow, too broad)",
+          "sequence",
+          "summarizing and paraphrasing",
+          "antonyms and synonyms"
+        ],
+        "resources": [
+          "Deceptions skill book",
+          "Practice skill lessons on Google Classroom"
+        ],
+        "style": "skills"
+      },
+      {
+        "text": "Vocabulary: Membean",
+        "details": [
+          "the 75-question Membean assessment"
         ],
         "resources": [
           "Membean"
