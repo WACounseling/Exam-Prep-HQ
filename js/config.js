@@ -17,7 +17,7 @@ window.PREP_CONFIG = {
   // 4) MindPrint links on the MindPrint page. If students sign in through Clever, paste the
   //    school's Clever portal link here and it becomes the main button. Leave it empty to show
   //    only the direct MindPrint login.
-  MINDPRINT_CLEVER_URL: "",
+  MINDPRINT_CLEVER_URL: "https://clever.com/in/woodward",
   MINDPRINT_LOGIN_URL: "https://admin.v2.mindprintlearning.com/login",
 
   SCHOOL_NAME: "Woodward Academy",
