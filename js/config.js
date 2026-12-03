@@ -14,6 +14,12 @@ window.PREP_CONFIG = {
   //    (for example "assets/wordmark-white.png"). Leave empty to show the school name as text.
   LOGO_URL: "",
 
+  // 4) MindPrint links on the MindPrint page. If students sign in through Clever, paste the
+  //    school's Clever portal link here and it becomes the main button. Leave it empty to show
+  //    only the direct MindPrint login.
+  MINDPRINT_CLEVER_URL: "",
+  MINDPRINT_LOGIN_URL: "https://admin.v2.mindprintlearning.com/login",
+
   SCHOOL_NAME: "Woodward Academy",
   DIVISION: "Middle School",
   SEMESTER_LABEL: "Fall 2026 semester exams",

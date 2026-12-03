@@ -73,6 +73,28 @@
       `;
   }
 
+  /* ---------- Schedule only: just the times, sessions, and activities ---------- */
+  function scheduleBody() {
+    const name = S.state.profile.name ? `${esc(S.state.profile.name)}'s` : "My";
+    const td = 'style="border:1px solid #ccc;padding:5px 8px;vertical-align:top;"';
+    const tdTime = 'style="border:1px solid #ccc;padding:5px 8px;white-space:nowrap;vertical-align:top;width:9.5em;"';
+    const rows = byDate().map(day => {
+      const items = [];
+      day.exams.forEach(e => items.push({ t: "00:00", html: `<tr><td ${tdTime}>⭐ Exam day</td><td ${td}><b>${esc(S.className(e.id))} exam</b></td></tr>` }));
+      (day.parts || []).forEach(p => items.push({ t: "00:01", html: `<tr><td ${tdTime}>⭐ In class</td><td ${td}><b>${esc(S.className(p.classId))} ${esc(p.name.toLowerCase())} exam</b></td></tr>` }));
+      busyFor(day.date).forEach(b => items.push({ t: b.start, html: `<tr><td ${tdTime}>${D.clock(b.start)} to ${D.clock(b.end)}</td><td ${td} style="color:#555;">${esc(b.label || "Busy")}</td></tr>` }));
+      day.tutorials.forEach(t => items.push({ t: t.start, html: `<tr><td ${tdTime}>☐ ${D.clock(t.start)} to ${D.clock(t.end)}</td><td ${td} style="border-left:6px solid #ffc513;">🙋 ${esc(S.className(t.classId))} tutorial</td></tr>` }));
+      day.sessions.forEach(x => items.push({ t: x.start, html: `<tr><td ${tdTime}>${x.done ? "☑" : "☐"} ${D.clock(x.start)} to ${D.clock(x.end)}</td><td ${td} style="border-left:6px solid ${colorFor(x.classId)};"><b>${esc(x.title)}</b> · ${esc(x.topicText)}</td></tr>` }));
+      if (!day.exams.length && !day.sessions.length && !day.tutorials.length && !(day.parts || []).length) return "";
+      items.sort((a, b) => a.t.localeCompare(b.t));
+      return `<h3 style="color:#9d2235;margin:12px 0 4px;font-size:12pt;">${D.pretty(day.date)}</h3>
+        <table style="border-collapse:collapse;width:100%;font-size:10pt;">${items.map(i => i.html).join("")}</table>`;
+    }).join("");
+    return `<h1 style="color:#9d2235;margin:0 0 4px;">${name} Study Schedule</h1>
+      <p style="margin:0 0 6px;font-size:10pt;">${esc(CFG.SEMESTER_LABEL)}. Check off ☐ each study session when you finish it. Open Exam Prep HQ for what to do in each one.</p>
+      ${rows || "<p>No sessions yet. Build your plan in Exam Prep HQ first.</p>"}`;
+  }
+
   /* ---------- Exam week at a glance (one page) ---------- */
   function examWeekBody() {
     const st = S.state;
@@ -211,6 +233,7 @@
     googleEvents,
     askTopics,
     print() { printInPage(planBody()); },
+    printSchedule() { printInPage(scheduleBody()); },
     printExamWeek() { printInPage(examWeekBody()); },
     examWeekBody,
     // Backup file: everything needed to move a plan to another device.

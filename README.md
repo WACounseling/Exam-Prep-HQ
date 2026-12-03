@@ -18,25 +18,34 @@ A study-planning website for Woodward Academy 7th and 8th graders. Students add 
   - A **Feeling overwhelmed?** button.
   - At most two suggestions at a time, such as "Add your Spanish study guide."
 - **▶ Start on any session** opens a focus screen.
-  - It shows a timer, the one thing to do, the teacher's materials ("Use: Review sheets pgs. 2-5"), and 🔊 read-aloud.
+  - It opens with **"Let's get ready for this session"**: the day and time, and the materials to have ready. Then the timer, then the session's numbered steps with 🔊 read-aloud.
+  - **The timer doesn't start on its own.** It pulses and says "Ready to study? Tap the timer to start." Tapping the timer pauses it and starts it again.
+  - **Closing a session pauses it.** The session shows **⏸ In progress** (with the minutes left) and a **▶ Resume** button on Today, My Study Plan, and the calendar, even after the page is reloaded. Resume picks up at the same point, paused until the student taps the timer.
   - Then comes a one-tap check-in: "How does this topic feel now?" The answer updates the topic's rating, and the plan adjusts automatically.
   - Then a 10-minute break timer.
   - **"Stuck? Ask my teacher"** adds the topic to that class's questions for tutorials and links to planning one.
+- **"My questions" links** (on tutorials, after "Stuck?", and on Today's tutorial reminders) open that class on My classes and jump to its **My questions for my teacher** box.
 - **Feeling overwhelmed?** opens four calm options: one minute of guided breathing, talk to someone (parent, advisor, teacher, or counselor), extra breaks, and "just start."
   - **Extra breaks never reduce study time.** Each session is split into 15-minute sprints with 5-minute breaks in between, and the schedule adds room for them.
 - **Every class gets at least 5 study sessions** plus a practice exam, even without a study guide.
 - **Three always-visible buttons** on Today and at the top of My plan:
-  - **🖨️ Print my plan:** the whole schedule as a checklist.
+  - **🖨️ Print my plan:** two choices. **Just my schedule** lists the days and times of study sessions, tutorials, activities, and exams. **My full plan** adds what to do in each session and which study guide pages to use.
   - **📅 Add to my calendar:** syncs directly to Google Calendar when Google sign-in is on. Otherwise it downloads a calendar file, with steps to import it into Google Calendar, Apple Calendar, or Outlook.
   - **🔁 Make up missed sessions:** shows how many were missed and moves them to new times.
 - **Step-by-step study sessions:** each session has a one-line overview, then numbered steps that name the exact parts of the study guide being covered and send students back to the teacher's materials. For example: "1. Open your review sheets pgs. 2-5 (also helpful: slideshows). 2. Read the rule for each: Participles, Gerunds, and Infinitives. 3. On a fresh page, redo the practice sentences…" Steps change with the subject and the round (build it, quiz yourself, mix and teach, quick review, practice exam). If a guide has a PDF link, sessions show **Open the study guide**.
 - **Quick day buttons** for repeating activities: Mon & Wed, Tue & Thu, Mon, Wed & Fri, or Every weekday, plus individual days. "Just once" adds a one-day activity.
 - **"Can't do it? Move it"** on every session asks "Later today" or "Another day," then finds the next open time.
+- **Drag and drop on My Weekly Schedule:** drag a study session to another day (on an iPad or phone, press and hold first). It keeps its time if that time is open, or moves to the closest open time in the student's study hours. Sessions can't be dropped on past days, days off, or on or after that class's exam. A moved session stays where the student put it when the plan updates. **Undo** is offered.
+- **Activity times:** when adding something they're busy with, students pick a start time, then either an end time or **How long**. End times only list times later the same day, so a backwards time can't be entered.
+- **Plan-ready page:** after setup, buttons to **Print**, **Share**, **View on my dashboard** (Today), and add to a calendar.
 - **➕ Add a session today** (on Today): one tap adds a quick practice session, starting now, on the shakiest topic for the soonest exam.
 - **One-tap tutorial suggestions** on Today, for example "Science feels shaky. Add a tutorial?" with the next open school day already chosen.
 - **Undo:** right after marking something done, moving a session, removing a busy time, tutorial, day off, or topic, adding a session or tutorial, or loading a backup, the message at the bottom offers **Undo**.
-- **Readiness on My classes:** each class shows "6 of 15 done" with a bar, plus how the faces have changed since the first check-in (for example 😬 → 🙂). No grades or numbers.
-- **"How do I…?" help page** (Help button at the top, and in Tips): 15 quick answers, each with a button that does it.
+- **Readiness on My classes:** each class shows "6 of 15 study sessions done" with a bar, plus how the faces have changed since the first check-in (for example 😬 → 🙂). No grades or numbers.
+- **"How do I…?" help** (Help button at the top, and in Tips): 15 quick answers, each with a button that does it.
+- **Tips open as pop-ups** over the page the student is on (Help, MindPrint, myths, and the rest). Old links such as `#tips/help` still work.
+- **MindPrint links:** the MindPrint tip (and the last setup step) links to the MindPrint portal so students can download their report. Set `MINDPRINT_CLEVER_URL` in `js/config.js` to make Clever the main button; the direct login (`MINDPRINT_LOGIN_URL`) shows under it.
+- **Study guide topics on My classes:** topics from a teacher's study guide are read-only (students can rate them but can't rename or delete them, or add topics). They're grouped the way the study sessions cover them, so a big topic shows its parts ("Session 1," "Session 2"). Each part shows **✓ Reviewed** once a study session covering it is done, and stays on the list. Each topic shows "2 of 4 study sessions done." Once a study guide is loaded or uploaded, the upload box is hidden. Students in classes without a teacher's guide can still upload one, type topics, and edit them.
 - **Print my exam week page:** one page with each exam's day, practice exam, and tutorials, the pacing plan, and night-before and exam-morning checklists. It's under the plan buttons, in "More ways to save or share," and on the night-before screen.
 - **Backup file:** "Save a backup file" and "Load a backup" (in "More ways to save or share" and Help) move a plan to another device without Google sign-in. Loading a backup can be undone.
 - **Five tabs:** Today, **My Study Plan**, **My Weekly Schedule**, My classes, and Tips. On phones, the tabs sit at the bottom of the screen, with short names ("Study plan," "Schedule").

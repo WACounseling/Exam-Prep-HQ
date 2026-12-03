@@ -58,6 +58,9 @@
   /* ---------- Saving, badges, feedback ---------- */
   let autoTimer = null;
   function save(opts = {}) {
+    // Forget a paused session once it's done (or gone from the plan).
+    const ip = st().inProgress;
+    if (ip) { const cur = inProgressSession(); if (!cur) st().inProgress = null; else ip.id = cur.id; }
     S.save();
     checkBadges();
     // When something that affects the plan changes, quietly rebuild it (finished sessions stay checked off).
@@ -125,7 +128,7 @@
   }
   window.addEventListener("hashchange", () => document.querySelectorAll(".confetti").forEach(c => c.remove()));
 
-  function openModal(html) { const m = $("#modal"); m.innerHTML = html; if (!m.open) m.showModal(); }
+  function openModal(html) { const m = $("#modal"); m.dataset.tip = ""; m.classList.remove("tip-dialog"); m.removeAttribute("aria-labelledby"); ui.tipOpen = null; m.innerHTML = html; if (!m.open) m.showModal(); }
   function closeModal() { clearInterval(breatheTimer); const m = $("#modal"); if (m.open) m.close(); }
 
   /* ---------- Display settings: text size, easier font, high contrast (saved on this device) ---------- */
@@ -314,7 +317,7 @@
     return `<div class="session compact ${x.done ? "done" : ""}" style="${colorVars(x.classId)}">
       <button class="check" data-act="toggle-session" data-id="${x.id}" aria-pressed="${!!x.done}" aria-label="Mark ${esc(x.title)} done">${x.done ? "✓" : ""}</button>
       <button class="s-open" data-act="details" data-id="${x.id}">
-        <span class="time">${D.clock(x.start)}${late ? ' <span class="late-tag">Missed</span>' : ""}${x.folded ? ' <span class="done-tag">Fitted in</span>' : ""}</span>
+        <span class="time">${D.clock(x.start)}${isInProgress(x) ? ' <span class="prog-tag">⏸ In progress</span>' : late ? ' <span class="late-tag">Missed</span>' : ""}${x.folded ? ' <span class="done-tag">Fitted in</span>' : ""}</span>
         <span class="s-title">${esc(x.title)}</span>
         <span class="s-topic">${esc(x.topicText)}</span>
         <span class="chev" aria-hidden="true">›</span>
@@ -345,14 +348,14 @@
           <button class="icon-btn f-close" data-act="modal-close" aria-label="Close">✕</button>
         </div>
         <div class="modal-body">
-          <p class="d-when">${late ? '<span class="late-tag">Missed</span> ' : ""}${x.done ? '<span class="done-tag">✓ Done</span> ' : ""}${D.pretty(x.date)}, ${D.clock(x.start)} to ${D.clock(x.end)}</p>
+          <p class="d-when">${isInProgress(x) ? `<span class="prog-tag">⏸ ${esc(inProgressLabel())}</span> ` : late ? '<span class="late-tag">Missed</span> ' : ""}${x.done ? '<span class="done-tag">✓ Done</span> ' : ""}${D.pretty(x.date)}, ${D.clock(x.start)} to ${D.clock(x.end)}</p>
           <h3 class="h4">What to do</h3>
           ${stepsHTML(x)}
           ${res.length ? `<h3 class="h4" style="margin-top:12px">From your study guide</h3><ul class="d-use">${res.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
           ${!x.steps ? `<p class="small muted">${esc(ROUND[x.kind] || "")}</p>` : ""}
         </div>
         <div class="modal-foot d-actions">
-          ${!x.done ? `<button class="btn" data-act="details-start" data-id="${x.id}">▶ ${late ? "Do it now" : "Start"}</button>
+          ${!x.done ? `<button class="btn" data-act="details-start" data-id="${x.id}">▶ ${isInProgress(x) ? "Resume" : late ? "Do it now" : "Start"}</button>
             <button class="btn ghost" data-act="details-move" data-id="${x.id}">Move it</button>
             ${late ? `<button class="btn ghost" data-act="fold-session" data-id="${x.id}">Fit into next session</button>` : ""}` : ""}
           <button class="btn ghost" data-act="details-done" data-id="${x.id}">${x.done ? "Mark not done" : "✓ Mark done"}</button>
@@ -364,16 +367,17 @@
   function sessionCard(x, opts = {}) {
     const late = !x.done && !x.folded && x.date < D.today();
     const res = (x.resources || []).slice(0, 3);
-    const startable = !x.done && x.date <= D.today();
-    return `<div class="session ${x.done ? "done" : ""}" style="${colorVars(x.classId)}">
+    const prog = isInProgress(x);
+    const startable = !x.done && (x.date <= D.today() || prog);
+    return `<div class="session ${x.done ? "done" : ""} ${prog ? "in-progress" : ""}" style="${colorVars(x.classId)}">
       <button class="check" data-act="toggle-session" data-id="${x.id}" aria-pressed="${!!x.done}" aria-label="Mark ${esc(x.title)} done">${x.done ? "✓" : ""}</button>
       <div class="s-main">
-        <div class="time">${D.clock(x.start)} to ${D.clock(x.end)}</div>
+        <div class="time">${D.clock(x.start)} to ${D.clock(x.end)}${prog ? ` <span class="prog-tag">⏸ ${esc(inProgressLabel())}</span>` : ""}</div>
         <button class="s-title s-title-btn" data-act="details" data-id="${x.id}">${esc(x.title)}</button>
         <div class="s-topic">${esc(x.topicText)}</div>
         ${stepsHTML(x, { compact: true })}
         ${!x.done ? `<div class="s-actions">
-          ${startable || opts.big ? `<button class="btn small start-btn" data-act="focus" data-id="${x.id}">▶ ${late ? "Do it now" : "Start"}</button>` : ""}
+          ${startable || opts.big ? `<button class="btn small start-btn" data-act="focus" data-id="${x.id}">▶ ${prog ? "Resume" : late ? "Do it now" : "Start"}</button>` : ""}
           <button class="linkish small" data-act="move-session" data-id="${x.id}">${late ? "Move to a new time" : "Can't do it? Move it"}</button>
           ${late ? `<button class="linkish small" data-act="fold-session" data-id="${x.id}">Fit it into my next ${esc(S.className(x.classId))} session</button>` : ""}
         </div>` : ""}
@@ -401,13 +405,14 @@
 
   function tutorialPill(t) {
     const topics = askTopics(t.classId).slice(0, 3);
-    return `<div class="tut-pill"><span aria-hidden="true">🙋</span><span><b>${esc(S.className(t.classId))} tutorial, ${D.clock(t.start)}</b>${topics.length ? `<br><span class="small">Ask about: ${esc(topics.join("; "))}</span>` : ""}</span></div>`;
+    return `<div class="tut-pill"><span aria-hidden="true">🙋</span><span><b>${esc(S.className(t.classId))} tutorial, ${D.clock(t.start)}</b>${topics.length ? `<br><span class="small">Ask about: ${esc(topics.join("; "))}</span>` : ""}<br><a class="small" href="${questionsHref(t.classId)}">My questions</a></span></div>`;
   }
 
   /* ======================================================================
      FOCUS SCREEN: Start -> timer -> check-in -> break
      ====================================================================== */
-  const focus = { id: null, steps: [], i: 0, end: 0, left: 0, paused: false, timer: null, picked: null, stuck: false };
+  const focus = { id: null, steps: [], i: 0, end: 0, left: 0, paused: true, ready: true, timer: null, picked: null, stuck: false };
+  const tapWord = () => (window.matchMedia && window.matchMedia("(pointer: coarse)").matches ? "Tap" : "Click");
 
   function focusSteps(lenMin) {
     const steps = [];
@@ -426,23 +431,66 @@
     return steps;
   }
 
+  // A session the student started, then closed before finishing. Session ids change when the plan
+  // rebuilds, so it is matched by class, topic, and kind too.
+  function inProgressSession() {
+    const s = st(), ip = s.inProgress;
+    if (!ip || !s.plan) return null;
+    return s.plan.sessions.find(y => y.id === ip.id && !y.done)
+      || s.plan.sessions.find(y => !y.done && y.classId === ip.classId && y.topicId === ip.topicId && y.kind === ip.kind) || null;
+  }
+  const isInProgress = x => { const p = inProgressSession(); return !!p && p.id === x.id && !x.done; };
+  function inProgressLabel() {
+    const ip = st().inProgress;
+    if (!ip) return "In progress";
+    const steps = focusSteps(Number(st().prefs.sessionLen) || 30);
+    const cur = steps[ip.i];
+    if (!cur || cur.type === "checkin") return "In progress · check-in left";
+    const workLeft = steps.slice(ip.i).filter(x => x.type === "work").reduce((a, x, k) => a + (k === 0 && cur.type === "work" ? Math.ceil(ip.left / 60) : x.min), 0);
+    return `In progress · ${workLeft} min left`;
+  }
+
   function openFocus(id) {
     const x = st().plan.sessions.find(y => y.id === id);
     if (!x) return;
     clearInterval(focus.timer);
-    Object.assign(focus, { id, steps: focusSteps(Number(st().prefs.sessionLen) || 30), i: 0, paused: false, picked: null, stuck: false });
-    startStep();
+    const steps = focusSteps(Number(st().prefs.sessionLen) || 30);
+    const ip = isInProgress(x) ? st().inProgress : null;
+    Object.assign(focus, { id, steps, i: ip ? Math.min(Number(ip.i) || 0, steps.length - 1) : 0, paused: true, ready: true, picked: null, stuck: false });
+    const step = focus.steps[focus.i];
+    focus.left = step.min ? (ip && ip.left > 0 ? Math.min(ip.left, step.min * 60) : step.min * 60) : 0;
+    // Nothing starts until the student taps the timer.
+    renderFocus();
     const d = $("#focus");
     if (!d.open) d.showModal();
+    const t = $("#focus .f-ring");
+    if (t) t.focus({ preventScroll: true });
   }
 
+  function runTimer() {
+    const step = focus.steps[focus.i];
+    if (!step || !step.min) return;
+    focus.paused = false; focus.ready = false;
+    focus.end = Date.now() + focus.left * 1000;
+    clearInterval(focus.timer);
+    focus.timer = setInterval(tick, 500);
+    renderFocus();
+  }
+  function pauseTimer() {
+    focus.paused = true;
+    clearInterval(focus.timer);
+    renderFocus();
+  }
+
+  // After the student has started, each next step (break, next sprint) runs on its own.
   function startStep() {
     const step = focus.steps[focus.i];
     clearInterval(focus.timer);
     if (step.min) {
       focus.left = step.min * 60;
-      focus.end = Date.now() + focus.left * 1000;
-      focus.timer = setInterval(tick, 500);
+      focus.paused = true;
+      runTimer();
+      return;
     }
     renderFocus();
   }
@@ -470,12 +518,27 @@
     else closeFocus();
   }
 
+  // Closing before the session is finished pauses it, so the student can resume later.
   function closeFocus() {
     clearInterval(focus.timer);
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    const s = st();
+    const x = s.plan && s.plan.sessions.find(y => y.id === focus.id);
+    const step = focus.steps[focus.i];
+    if (x && !x.done && step && step.type !== "break") {
+      if (step.min && !focus.paused) focus.left = Math.max(0, Math.round((focus.end - Date.now()) / 1000));
+      const started = focus.i > 0 || !focus.ready || (step.min && focus.left < step.min * 60);
+      if (started) {
+        s.inProgress = { id: x.id, classId: x.classId, topicId: x.topicId, kind: x.kind, i: focus.i, left: focus.left };
+        S.save();
+        toast("Paused. Tap Resume on the session when you're ready.");
+      }
+    }
+    focus.paused = true;
     const d = $("#focus");
     if (d.open) d.close();
     focus.id = null;
+    document.title = "Exam Prep HQ";
     render();
   }
 
@@ -483,26 +546,46 @@
     const x = st().plan.sessions.find(y => y.id === focus.id);
     if (!x) return;
     const step = focus.steps[focus.i];
-    const res = (x.resources || []).slice(0, 3);
+    const res = x.resources || [];
     const head = `<div class="f-head" style="${colorVars(x.classId)}">
         <div><div class="f-class">${esc(x.title)}</div><div class="f-topic">${esc(x.topicText)}</div></div>
-        <button class="icon-btn f-close" data-act="focus-close" aria-label="Close">✕</button>
+        <button class="icon-btn f-close" data-act="focus-close" aria-label="Close and pause">✕</button>
       </div>`;
+    // The timer is a button: tap it to start, pause, or keep going.
+    const ring = (rest) => {
+      const p = step.min ? 100 - Math.round(100 * focus.left / (step.min * 60)) : 0;
+      const waiting = focus.paused;
+      const label = focus.ready && focus.i === 0 && focus.left === step.min * 60 ? "Start the timer" : waiting ? "Keep going" : "Pause the timer";
+      return `<button type="button" class="f-ring ${rest ? "rest" : ""} ${waiting ? "waiting" : "running"}" style="--p:${p}" data-act="focus-timer" aria-label="${label}, ${mmss(focus.left)} left">
+          <span class="f-time" role="timer" aria-live="off">${mmss(focus.left)}</span>
+          <span class="f-ring-cue" aria-hidden="true">${waiting ? "▶" : "⏸"}</span>
+        </button>`;
+    };
+    const fresh = focus.ready && focus.i === 0 && step.min && focus.left === step.min * 60;
+    const cue = !focus.paused ? `<p class="f-label">${esc(step.label)}</p>`
+      : fresh ? `<p class="f-ready-cue"><b>Ready to study?</b><span>${tapWord()} the timer to start.</span></p>`
+      : `<p class="f-ready-cue"><b>Paused</b><span>${tapWord()} the timer to keep going.</span></p>`;
     let body = "";
     if (step.type === "work") {
       body = `
-        <p class="f-label">${esc(step.label)}</p>
-        <div class="f-ring" style="--p:0"><span class="f-time" role="timer" aria-live="off">${mmss(focus.left)}</span></div>
-        <div class="f-task">${stepsHTML(x)}</div>
+        <section class="f-prep">
+          <p class="f-kicker">${fresh ? "Let's get ready for this session" : "Welcome back. Let's pick up where you left off"}</p>
+          <p class="f-when">${D.pretty(x.date)}, ${D.clock(x.start)} to ${D.clock(x.end)} · ${Number(st().prefs.sessionLen) || 30} minutes of focus, then a break</p>
+          ${res.length ? `<p class="f-have"><b>Have these ready:</b></p><ul class="f-res">${res.slice(0, 4).map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : `<p class="f-have">Have your notes, the study guide, and a pencil ready.</p>`}
+          <p class="f-have xs muted">Put your phone out of reach and close other tabs.</p>
+        </section>
+        ${cue}
+        ${ring(false)}
+        <div class="f-task"><h3 class="h4">What to do</h3>${stepsHTML(x)}</div>
         <div class="btn-row f-actions">
-          <button class="btn ghost" data-act="focus-pause">${focus.paused ? "▶ Resume" : "⏸ Pause"}</button>
-          <button class="btn" data-act="focus-next">I'm done</button>
+          ${fresh ? "" : `<button class="btn ghost" data-act="focus-timer">${focus.paused ? "▶ Keep going" : "⏸ Pause"}</button>`}
+          <button class="btn ${fresh ? "ghost" : ""}" data-act="focus-next">I'm done</button>
         </div>
         <p class="f-help"><button class="linkish small" data-act="overwhelmed">Feeling overwhelmed?</button></p>`;
     } else if (step.type === "mini") {
       body = `
-        <p class="f-label">${esc(step.label)}</p>
-        <div class="f-ring rest" style="--p:0"><span class="f-time" role="timer">${mmss(focus.left)}</span></div>
+        ${focus.paused ? cue : `<p class="f-label">${esc(step.label)}</p>`}
+        ${ring(true)}
         <p class="f-rest">Stand up, stretch, and get some water. Your next sprint starts when the timer ends.</p>
         <div class="btn-row f-actions"><button class="btn" data-act="focus-next">Start next sprint now</button></div>`;
     } else if (step.type === "checkin") {
@@ -515,20 +598,20 @@
         <div class="conf big-conf" role="group" aria-label="How it feels now">${confButtons("focus-feel", current)}</div>
         <p class="xs muted">Your plan adjusts to your answer: shaky topics get more practice, solid ones get less.</p>
         ${x.classId !== "general" ? (focus.stuck
-          ? `<div class="note small" style="margin-top:10px">Added to your questions for your teacher. <a href="#week" data-act="focus-tutorial" data-class="${x.classId}">Plan a tutorial</a></div>`
+          ? `<div class="note small" style="margin-top:10px">Added to <a href="${questionsHref(x.classId)}" data-act="focus-questions">My questions</a> for your teacher. <a href="#week" data-act="focus-tutorial" data-class="${x.classId}">Plan a tutorial</a></div>`
           : `<p style="margin-top:12px"><button class="btn small ghost" data-act="focus-stuck">🙋 Stuck? Ask my teacher</button></p>`) : ""}
         <div class="btn-row f-actions"><button class="btn big" data-act="focus-save">Save and take a break</button></div>`;
     } else {
       const later = st().plan.sessions.find(y => !y.done && y.date === D.today() && y.id !== focus.id);
       body = `
         <p class="f-label">${esc(step.label)}</p>
-        <div class="f-ring rest" style="--p:0"><span class="f-time" role="timer">${mmss(focus.left)}</span></div>
+        ${ring(true)}
         <p class="f-rest">Move around, get a snack, look at something far away. You earned it.</p>
         ${later ? `<p class="small">Up next today: <b>${esc(later.title)}</b> at ${D.clock(later.start)}</p>` : `<p class="small">That's everything for today.</p>`}
         <div class="btn-row f-actions"><button class="btn" data-act="focus-close">Done</button></div>`;
     }
     $("#focus").innerHTML = `<div class="f-wrap">${head}<div class="f-body">${body}</div></div>`;
-    document.title = step.min ? `${mmss(focus.left)} ${step.type === "work" ? "Focus" : "Break"} | Exam Prep HQ` : "Exam Prep HQ";
+    document.title = step.min && !focus.paused ? `${mmss(focus.left)} ${step.type === "work" ? "Focus" : "Break"} | Exam Prep HQ` : "Exam Prep HQ";
   }
 
   function saveCheckin() {
@@ -536,6 +619,7 @@
     const x = s.plan.sessions.find(y => y.id === focus.id);
     if (!x) return;
     x.done = true;
+    s.inProgress = null;
     let changed = false;
     const cls = s.classes[x.classId];
     const topic = cls && cls.topics.find(t => t.id === x.baseId);
@@ -619,6 +703,8 @@
     const missedHTML = missedList.length ? `<div class="missed-box"><h3 class="h4">Missed ${missedList.length === 1 ? "session" : `sessions (${missedList.length})`}</h3>
       <p class="xs muted" style="margin:-4px 0 8px">No problem. Do it now, move it to a new time, or fit it into your next session for that class.</p>
       <div class="sessions">${missedList.slice(0, 2).map(x => sessionCard(x)).join("")}</div></div>` : "";
+    const prog = inProgressSession();
+    const progHTML = prog && !todays.includes(prog) && !missedList.slice(0, 2).includes(prog) ? `<div class="prog-box"><h3 class="h4">⏸ Pick up where you left off</h3><div class="sessions">${sessionCard(prog)}</div></div>` : "";
     if (todays.length) {
       todayBody = `${allDone ? `<p class="win">🎉 You're done for today${name}. Go enjoy your evening.</p>` : ""}<div class="sessions">${todays.map(sessionCard).join("")}</div>`;
     } else {
@@ -645,6 +731,7 @@
         <section class="panel today-card" aria-labelledby="today-h">
           <h2 id="today-h">Today <span class="muted" style="font-weight:600;font-size:1rem">${D.pretty(today)}</span></h2>
           ${tutsToday.map(tutorialPill).join("")}
+          ${progHTML}
           ${missedHTML}
           ${todayBody}
           ${CFG.EXAMS.some(e => e.date > today) ? (studyDayOver()
@@ -657,7 +744,7 @@
           <section class="panel">
             <h3>My progress</h3>
             <div class="bar" role="img" aria-label="${pct(s)} percent done"><span style="width:${pct(s)}%"></span></div>
-            <p class="small" style="margin:8px 0 0"><b>${doneCount(s)}</b> of ${s.plan.sessions.length} sessions done</p>
+            <p class="small" style="margin:8px 0 0"><b>${doneCount(s)}</b> of ${s.plan.sessions.length} study sessions done</p>
             ${s.earnedBadges.length ? `<p class="badge-row" aria-label="Badges earned">${BADGES.filter(b => s.earnedBadges.includes(b.id)).map(b => `<span title="${b.name}">${b.e}</span>`).join("")}</p>` : ""}
           </section>
           ${planTools(true)}
@@ -973,7 +1060,8 @@
         <label class="drop" data-mpdrop>
           <input type="file" accept=".pdf,.docx,.txt,image/*" data-mpupload>
           📤 Upload my MindPrint report<br><span class="xs muted">The PDF from MindPrint. You can skip this and add it later.</span>
-        </label>`}
+        </label>
+        <div style="margin-top:10px">${mindprintLinks(true)}</div>`}
       </div>`;
   }
 
@@ -988,11 +1076,12 @@
         <p>You have <b>${s.plan.sessions.length} short study sessions</b> before exams. You don't have to figure out what to study. Just open Exam Prep HQ and do what's on Today.</p>
         ${first ? `<h3 style="margin-top:18px">Your first session: ${D.pretty(first.date)}</h3><div class="sessions" style="text-align:left">${sessionCard(first)}</div>` : ""}
         <h3 style="margin-top:24px">Put it where you'll see it</h3>
-        <div class="btn-row" style="justify-content:center">
-          ${window.Drive.enabled() ? `<button class="btn" data-act="exp-gcal">🔔 Add to Google Calendar</button>` : ""}
-          <button class="btn ${window.Drive.enabled() ? "ghost" : ""}" data-act="exp-print">🖨️ Print it</button>
+        <div class="ready-actions">
+          <button class="dl" data-act="exp-print"><span class="e" aria-hidden="true">🖨️</span><b>Print</b><span>Just the schedule, or the full plan</span></button>
+          <button class="dl" data-act="share"><span class="e" aria-hidden="true">📤</span><b>Share</b><span>With a parent or your advisor</span></button>
+          <a class="dl" href="#today"><span class="e" aria-hidden="true">🏠</span><b>View on my dashboard</b><span>Today's sessions and your progress</span></a>
+          ${window.Drive.enabled() ? `<button class="dl" data-act="exp-gcal"><span class="e" aria-hidden="true">🔔</span><b>Add to Google Calendar</b><span>Get reminders</span></button>` : `<button class="dl" data-act="add-calendar"><span class="e" aria-hidden="true">📅</span><b>Add to my calendar</b><span>Google or Apple Calendar</span></button>`}
         </div>
-        <p style="margin-top:24px"><a class="btn ghost" href="#today">Go to Today</a></p>
       </section>`;
   }
 
@@ -1003,6 +1092,67 @@
     return `<div class="quick-days" role="group" aria-label="Quick choices">${QUICK_DAYS.map(([l, d]) => `<button type="button" class="chip" data-act="day-quick" data-days="${d}">${l}</button>`).join("")}</div>
       <div class="daypick">${D.daysShort.map((d, i) => `<label><input type="checkbox" name="day" value="${i}" ${on.has(i) ? "checked" : ""}><span>${d}</span></label>`).join("")}</div>`;
   }
+
+
+  /* ---------- Start time + end time (or how long) for activities ----------
+     End times can only be later the same day, so a backwards time can't be picked. */
+  const RANGE_FIRST = 6 * 60, RANGE_LAST = 23 * 60 + 45;
+  const LENGTHS = [15, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300];
+  const lenLabel = m => m < 60 ? `${m} minutes` : m % 60 ? `${Math.floor(m / 60)} hr ${m % 60} min` : `${m / 60} hour${m === 60 ? "" : "s"}`;
+  function rangeEndOptions(startMin, endMin) {
+    const out = [];
+    for (let t = startMin + 15; t <= RANGE_LAST + 14 && t < 24 * 60; t += 15) out.push(`<option value="${D.toTime(t)}" ${t === endMin ? "selected" : ""}>${D.clock(D.toTime(t))}</option>`);
+    return out.join("");
+  }
+  function rangeLenOptions(startMin, lenMin) {
+    return LENGTHS.filter(m => startMin + m < 24 * 60).map(m => `<option value="${m}" ${m === lenMin ? "selected" : ""}>${lenLabel(m)}</option>`).join("");
+  }
+  function timeRange(id, start = "16:00", end = "17:30", endLabel = "Ends (with travel)") {
+    const sm = D.toMin(start), em = Math.max(D.toMin(end), sm + 15);
+    const starts = [];
+    for (let t = RANGE_FIRST; t <= RANGE_LAST; t += 15) starts.push(`<option value="${D.toTime(t)}" ${t === sm ? "selected" : ""}>${D.clock(D.toTime(t))}</option>`);
+    return `<div class="trange" data-range="${id}" data-mode="end">
+      <div class="field"><label for="${id}-start">Starts</label><select id="${id}-start" data-range-start>${starts.join("")}</select></div>
+      <div class="seg trange-mode" role="group" aria-label="Pick an end time or how long">
+        <button type="button" data-act="range-mode" data-v="end" aria-pressed="true">End time</button>
+        <button type="button" data-act="range-mode" data-v="len" aria-pressed="false">How long</button>
+      </div>
+      <div class="field trange-end"><label for="${id}-end">${esc(endLabel)}</label><select id="${id}-end" data-range-end>${rangeEndOptions(sm, em)}</select></div>
+      <div class="field trange-len" hidden><label for="${id}-len">How long (with travel)</label><select id="${id}-len" data-range-len>${rangeLenOptions(sm, LENGTHS.includes(em - sm) ? em - sm : 90)}</select>
+        <p class="xs muted trange-ends" aria-live="polite"></p></div>
+    </div>`;
+  }
+  // Keep the end choices after the start time, and keep end time and length in sync.
+  function syncRange(box, changed) {
+    const st0 = $("[data-range-start]", box), endSel = $("[data-range-end]", box), lenSel = $("[data-range-len]", box);
+    const sm = D.toMin(st0.value);
+    const mode = box.dataset.mode;
+    let len = mode === "len" ? Number(lenSel.value) : D.toMin(endSel.value) - sm;
+    if (changed === "start" && mode === "end") len = Math.max(15, (Number(box.dataset.len) || 90));
+    if (!(len >= 15) || sm + len >= 24 * 60) len = Math.min(90, 24 * 60 - 1 - sm);
+    len = Math.max(15, Math.floor(len / 15) * 15);
+    endSel.innerHTML = rangeEndOptions(sm, sm + len);
+    if (!endSel.value) endSel.selectedIndex = endSel.options.length - 1;
+    const lenNow = D.toMin(endSel.value) - sm;
+    lenSel.innerHTML = rangeLenOptions(sm, LENGTHS.includes(lenNow) ? lenNow : LENGTHS.filter(m => m <= lenNow).pop() || 15);
+    box.dataset.len = String(mode === "len" ? Number(lenSel.value) : lenNow);
+    const ends = $(".trange-ends", box);
+    if (ends) ends.textContent = `Ends at ${D.clock(D.toTime(sm + Number(lenSel.value)))}`;
+  }
+  function readRange(id) {
+    const box = $(`[data-range="${id}"]`);
+    if (!box) return null;
+    const start = $("[data-range-start]", box).value;
+    const end = box.dataset.mode === "len" ? D.toTime(D.toMin(start) + Number($("[data-range-len]", box).value)) : $("[data-range-end]", box).value;
+    return { start, end };
+  }
+  document.addEventListener("change", e => {
+    const box = e.target.closest && e.target.closest(".trange");
+    if (!box) return;
+    if (e.target.matches("[data-range-start]")) syncRange(box, "start");
+    else if (e.target.matches("[data-range-end]")) box.dataset.len = String(D.toMin(e.target.value) - D.toMin($("[data-range-start]", box).value));
+    else if (e.target.matches("[data-range-len]")) syncRange(box, "len");
+  });
 
   /* ---------- Shared editors (used in setup and on My week) ---------- */
   const PRESETS = [["⚽", "Practice"], ["🏀", "Game"], ["🎭", "Rehearsal"], ["🎵", "Lesson"], ["📖", "Tutoring"], ["🙏", "Religious service"], ["🍽️", "Family time"], ["➕", "Something else"]];
@@ -1029,10 +1179,7 @@
         ${ui.busyType === "weekly"
           ? `<fieldset class="field" style="border:0;padding:0;margin:0 0 14px"><legend class="small" style="font-weight:600;margin-bottom:4px">Which days? <span class="muted" style="font-weight:500">Tap a quick choice or pick days</span></legend>${dayPicker([])}</fieldset>`
           : `<div class="field"><label for="b-date">Date</label><input id="b-date" type="date" required min="${D.today()}"></div>`}
-        <div class="fields">
-          <div class="field"><label for="b-start">Starts</label><input id="b-start" type="time" value="16:00" required></div>
-          <div class="field"><label for="b-end">Ends (with travel)</label><input id="b-end" type="time" value="17:30" required></div>
-        </div>
+        ${timeRange("b")}
         <div class="btn-row"><button class="btn" type="submit">Add it</button><button class="btn ghost" type="button" data-act="busy-cancel">Cancel</button></div>
       </form>` : `<div class="chips" style="margin-top:12px">${PRESETS.map(([e, l]) => `<button class="chip" type="button" data-act="preset" data-label="${l}">${e} ${l}</button>`).join("")}</div>`;
 
@@ -1138,7 +1285,7 @@
   function planTools(compact) {
     const missed = missedSessions().length;
     return `<section class="plan-tools no-print ${compact ? "compact" : ""}" aria-label="Plan tools">
-      <button class="tool" data-act="exp-print"><span class="e" aria-hidden="true">🖨️</span><b>Print my plan</b><span>The whole schedule, as a checklist</span></button>
+      <button class="tool" data-act="exp-print"><span class="e" aria-hidden="true">🖨️</span><b>Print my plan</b><span>Just the schedule, or the full plan</span></button>
       <button class="tool" data-act="add-calendar"><span class="e" aria-hidden="true">📅</span><b>Add to my calendar</b><span>${st().drive.calendarSyncedAt ? (calendarStale() ? "Your calendar needs an update" : "Update it anytime") : "Google or Apple Calendar"}</span></button>
       <button class="tool ${missed ? "alert" : ""}" data-act="make-up"><span class="e" aria-hidden="true">🔁</span><b>Make up missed sessions${missed ? ` (${missed})` : ""}</b><span>${missed ? "Move them to new times" : "No missed sessions right now"}</span></button>
     </section>
@@ -1268,6 +1415,7 @@
     s.skips = (s.skips || []).filter(k => k.date >= D.addDays(D.today(), -14));
     // "slot": block just this time. "day": block from this time to the end of that day.
     const snap = JSON.stringify(Object.assign({}, s, { skips: s.skips }));
+    x.pinned = false;
     s.skips.push({ date: x.date, start: x.start, end: how === "day" ? "23:59" : x.end });
     rebuildQuiet();
     const moved = st().plan.sessions.find(y => !y.done && y.classId === x.classId && y.topicId === x.topicId && y.kind === x.kind);
@@ -1346,6 +1494,17 @@
     location.hash = "#today";
     render();
     toast("Everything's cleared. Tap “Make my plan” to start fresh.");
+  }
+
+  // Two ways to print: just the schedule, or the full plan with what to do in each session.
+  function printChooser() {
+    openModal(`<div class="modal-body"><h3>🖨️ Print my plan</h3><p class="muted">Which version do you want?</p>
+      <div class="save-options one-col">
+        <button class="dl" data-act="exp-print-schedule"><span class="e" aria-hidden="true">🗓️</span><b>Just my schedule</b><span>Days and times of your study sessions, tutorials, activities, and exams. Short, good for the fridge.</span></button>
+        <button class="dl" data-act="exp-print-full"><span class="e" aria-hidden="true">📋</span><b>My full plan</b><span>Everything: what to do in each session and which study guide pages to use.</span></button>
+      </div>
+      <p class="xs muted" style="margin-top:10px">On an iPad, choose your printer, or tap Share to save it as a PDF.</p></div>
+      <div class="modal-foot"><button class="btn ghost" data-act="modal-close">Cancel</button></div>`);
   }
 
   function shareModal() {
@@ -1444,6 +1603,49 @@
     return { total: ses.length, done, trend };
   }
 
+  // A teacher-loaded study guide can't be edited or deleted by students (they still rate each topic).
+  function guideLocked(id) { const c = st().classes[id]; return !!(c && S.guideFor(id) && c.guideFrom && c.guideFrom === c.course); }
+  function hasStudyGuide(id) { const c = st().classes[id]; return guideLocked(id) || !!(c && c.guides && c.guides.length); }
+
+  // How a topic is split into study sessions (big topics become parts), and which parts are reviewed.
+  function topicParts(t) {
+    const details = (t.details || []).filter(Boolean);
+    if (details.length > 4) return window.Planner.chunk(details).map((items, k) => ({ id: `${t.id}-p${k}`, items, n: k + 1 }));
+    return [{ id: t.id, items: details, n: 0 }];
+  }
+  function partStatus(classId, partId) {
+    const s = st();
+    const ses = (s.plan ? s.plan.sessions : []).filter(x => x.classId === classId && x.kind !== "test" && x.kind !== "gear"
+      && (x.topicId === partId || [].concat(x.combinedWith || []).includes(partId)))
+      .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+    const done = ses.filter(x => x.done);
+    return { total: ses.length, done: done.length, reviewedOn: done.length ? done[0].date : "", next: ses.find(x => !x.done && !x.folded && x.date >= D.today()) };
+  }
+  function topicRow(classId, t, locked) {
+    const parts = topicParts(t).map(p => Object.assign(p, partStatus(classId, p.id)));
+    const total = parts.reduce((a, p) => a + p.total, 0), done = parts.reduce((a, p) => a + p.done, 0);
+    const reviewed = parts.length && parts.every(p => p.done > 0);
+    const status = p => p.done ? `<span class="tp-status ok">✓ Reviewed${p.reviewedOn <= D.today() ? ` ${D.pretty(p.reviewedOn, false)}` : ""}</span>`
+      : p.next ? `<span class="tp-status">Up next: ${D.short(p.next.date)}</span>` : `<span class="tp-status">Not yet</span>`;
+    const single = parts.length === 1 && !parts[0].items.length;
+    return `<li class="topic ${reviewed ? "reviewed" : ""}">
+      <div class="topic-top">
+        <span class="topic-name">${locked
+          ? `<span class="topic-title">${reviewed ? '<span class="tp-check" aria-hidden="true">✓</span>' : ""}${esc(t.text)}</span>`
+          : `<input type="text" value="${esc(t.text)}" data-topic="${classId}|${t.id}" aria-label="Topic name">`}
+          ${single && total ? status(parts[0]) : reviewed && parts.length > 1 ? `<span class="tp-status ok">✓ All parts reviewed</span>` : ""}</span>
+        <div class="conf" role="group" aria-label="How you feel about ${esc(t.text)}">${confButtons("topic-conf", t.conf, `data-class="${classId}" data-id="${t.id}"`)}</div>
+        ${locked ? "" : `<button class="icon-btn" data-act="topic-del" data-class="${classId}" data-id="${t.id}" aria-label="Delete ${esc(t.text)}">🗑️</button>`}
+      </div>
+      ${single ? "" : `<ul class="tparts">${parts.map(p => `<li class="tpart ${p.done ? "done" : ""}">
+          <span class="tp-mark" aria-hidden="true">${p.done ? "✓" : "○"}</span>
+          <span class="tp-text">${parts.length > 1 ? `<b>Session ${p.n}:</b> ` : ""}${esc(p.items.join(", "))}</span>
+          ${p.total ? status(p) : ""}</li>`).join("")}</ul>`}
+      ${(t.resources || []).length ? `<p class="topic-use"><b>Use:</b> ${esc(t.resources.join("; "))}</p>` : ""}
+      ${total ? `<p class="topic-count">${done} of ${total} study session${total === 1 ? "" : "s"} done</p>` : ""}
+    </li>`;
+  }
+
   function classCard(e) {
     const c = st().classes[e.id];
     const name = S.className(e.id);
@@ -1459,27 +1661,22 @@
           ${S.partsFor(e.id).length ? `<div class="parts-list"><b>In-class exam parts</b><ul>${S.partsFor(e.id).map(p => `<li>${partIcon(p.name)} ${esc(p.name)}: ${D.pretty(p.date)}${p.guess ? " (pick your period)" : ""}</li>`).join("")}<li>⭐ Exam day: ${D.pretty(e.date)}</li></ul></div>` : ""}
           <div class="field">${gradePicker(e.id, c.grade, "My letter grade", false)}</div>
           <div class="field"><label id="cl-${e.id}">How I feel about this class</label><div class="conf" role="group" aria-labelledby="cl-${e.id}">${confButtons("class-conf", c.confidence, `data-class="${e.id}"`)}</div></div>
-          <label class="drop" data-drop="${e.id}">
+          ${hasStudyGuide(e.id) ? "" : `<label class="drop" data-drop="${e.id}">
             <input type="file" accept=".pdf,.docx,.txt,image/*" multiple data-upload="${e.id}">
-            📤 ${S.guideFor(e.id) ? "Upload a different study guide" : "Upload study guide"}<br><span class="xs muted">PDF, Word, or photo</span>
-          </label>
-          ${c.guides.length ? `<ul class="guide-files">${c.guides.map((g, i) => `<li>📄 ${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(g.name)}</a>` : esc(g.name)} <button class="icon-btn" data-act="guide-del" data-class="${e.id}" data-i="${i}" aria-label="Remove ${esc(g.name)}">✕</button></li>`).join("")}</ul>` : ""}
-          <button class="linkish small" style="margin-top:8px" data-act="paste" data-class="${e.id}">Or paste the text</button>
+            📤 Upload study guide<br><span class="xs muted">PDF, Word, or photo</span>
+          </label>`}
+          ${c.guides.length ? `<p class="small" style="margin:10px 0 4px"><b>My study guide</b></p><ul class="guide-files">${c.guides.map((g, i) => `<li>📄 ${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(g.name)}</a>` : esc(g.name)} <button class="icon-btn" data-act="guide-del" data-class="${e.id}" data-i="${i}" aria-label="Remove ${esc(g.name)}">✕</button></li>`).join("")}</ul>` : ""}
+          ${hasStudyGuide(e.id) ? "" : `<button class="linkish small" style="margin-top:8px" data-act="paste" data-class="${e.id}">Or paste the text</button>`}
         </div>
         <div>
           <h2 class="h4">Study guide topics</h2>
-          ${c.topics.length ? `<p class="xs muted" style="margin:-4px 0 6px">Tap a face for each one. Shaky topics get more practice.</p><ul class="topics">${c.topics.map(t => `
-            <li class="topic">
-              <span class="topic-name"><input type="text" value="${esc(t.text)}" data-topic="${e.id}|${t.id}" aria-label="Topic name">${(t.details || []).length ? `<span class="topic-details">${esc(t.details.join(", "))}</span>` : ""}${(t.resources || []).length ? `<span class="topic-details"><b>Use:</b> ${esc(t.resources.join("; "))}</span>` : ""}</span>
-              <div class="conf" role="group" aria-label="How you feel about ${esc(t.text)}">${confButtons("topic-conf", t.conf, `data-class="${e.id}" data-id="${t.id}"`)}</div>
-              <button class="icon-btn" data-act="topic-del" data-class="${e.id}" data-id="${t.id}" aria-label="Delete ${esc(t.text)}">🗑️</button>
-            </li>`).join("")}</ul>` : `<p class="small muted">Upload your study guide and we'll find the topics. Or type them below.</p>`}
-          <form class="btn-row" style="margin-top:10px" data-addtopic="${e.id}">
+          ${c.topics.length ? `<p class="xs muted" style="margin:-4px 0 6px">${guideLocked(e.id) ? "From your teacher's study guide, grouped the way your study sessions cover them. " : ""}Tap a face for each one. Shaky topics get more practice. ✓ means you've reviewed it in a study session.</p><ul class="topics">${c.topics.map(t => topicRow(e.id, t, guideLocked(e.id))).join("")}</ul>` : `<p class="small muted">Upload your study guide and we'll find the topics. Or type them below.</p>`}
+          ${guideLocked(e.id) ? "" : `<form class="btn-row" style="margin-top:10px" data-addtopic="${e.id}">
             <label class="sr-only" for="add-${e.id}">Add a topic</label>
             <input id="add-${e.id}" type="text" placeholder="Add a topic" style="flex:1;min-width:160px">
             <button class="btn small" type="submit">Add</button>
-          </form>
-          <label for="q-${e.id}" style="margin-top:16px">Questions for my teacher <span class="muted">(bring these to tutorials)</span></label>
+          </form>`}
+          <label for="q-${e.id}" id="questions-${e.id}" style="margin-top:16px">My questions for my teacher <span class="muted">(bring these to tutorials)</span></label>
           <textarea id="q-${e.id}" data-bind="classes.${e.id}.questions" placeholder="${esc(QUESTION_EXAMPLES[e.id] || "")}">${esc(c.questions)}</textarea>
         </div>
       </div>`;
@@ -1488,7 +1685,7 @@
       <button class="class-head" data-act="class-toggle" data-class="${e.id}" aria-expanded="${open}">
         <span class="icon" aria-hidden="true">${e.icon}</span>
         <span class="ch-text"><b>${esc(c.course || name)}</b><span class="xs">Exam ${D.pretty(e.date)}</span></span>
-        ${(() => { const r = readiness(e.id); return r.total ? `<span class="ready" aria-label="${r.done} of ${r.total} study sessions done"><span class="ready-bar"><span style="width:${Math.round(100 * r.done / r.total)}%"></span></span><span class="xs">${r.done} of ${r.total} done${r.trend && r.trend.from !== r.trend.to ? ` <span class="trend">${r.trend.from} → ${r.trend.to}</span>` : ""}</span></span>` : ""; })()}
+        ${(() => { const r = readiness(e.id); return r.total ? `<span class="ready" aria-label="${r.done} of ${r.total} study sessions done"><span class="ready-bar"><span style="width:${Math.round(100 * r.done / r.total)}%"></span></span><span class="xs">${r.done} of ${r.total} study sessions done${r.trend && r.trend.from !== r.trend.to ? ` <span class="trend">${r.trend.from} → ${r.trend.to}</span>` : ""}</span></span>` : ""; })()}
         <span class="ch-meta">${c.grade ? `<span class="pill">${esc(c.grade)}</span>` : ""}<span aria-label="${feel ? feel.label : ""}">${feel ? feel.emoji : ""}</span><span class="xs ${c.topics.length ? "" : "muted"}">${status}</span></span>
         <span class="chev" aria-hidden="true">${open ? "▲" : "▼"}</span>
       </button>
@@ -1532,9 +1729,9 @@
       (s.tutorials || []).filter(t => t.date === d).forEach(t =>
         items.push({ t: t.start, html: `<button class="cal-item tut ${t.done ? "done" : ""}" data-act="tut-edit" data-id="${t.id}"><span class="ci-time">${D.clock(t.start)}</span>🙋 ${esc(S.className(t.classId))} tutorial${t.done ? " ✓" : ""}</button>` }));
       (s.plan ? s.plan.sessions.filter(x => x.date === d) : []).forEach(x =>
-        items.push({ t: x.start, html: `<button class="cal-item ses ${x.done ? "done" : ""} ${!x.done && !x.folded && x.date < today ? "late" : ""}" style="${colorVars(x.classId)}" data-act="details" data-id="${x.id}"><span class="ci-time">${D.clock(x.start)}${x.done ? " ✓" : ""}</span>${esc(x.title)}</button>` }));
+        items.push({ t: x.start, html: `<button class="cal-item ses ${x.done ? "done" : ""} ${!x.done && !x.folded && x.date < today ? "late" : ""}" style="${colorVars(x.classId)}" data-act="details" data-id="${x.id}" ${!x.done && !x.folded ? `data-drag="${x.id}" aria-describedby="drag-help"` : ""}>${!x.done && !x.folded ? '<span class="grip" aria-hidden="true">⠿</span>' : ""}<span class="ci-time">${D.clock(x.start)}${x.done ? " ✓" : isInProgress(x) ? " ⏸" : ""}</span>${esc(x.title)}</button>` }));
       items.sort((a, b) => a.t.localeCompare(b.t));
-      return `<div class="cal-day ${d === today ? "today" : ""} ${d < today ? "past" : ""}">
+      return `<div class="cal-day ${d === today ? "today" : ""} ${d < today ? "past" : ""}" data-day="${d}">
         <div class="cal-head"><b>${D.daysShort[dow]}</b> <span>${D.pretty(d, false)}</span>${d === today ? ' <span class="today-tag">Today</span>' : ""}</div>
         <div class="cal-items">${items.map(i => i.html).join("") || '<p class="cal-empty">Nothing yet</p>'}</div>
         ${d >= today ? `<button class="cal-add" data-act="add-open" data-d="${d}" aria-label="Add to ${D.pretty(d)}">+ Add</button>` : ""}
@@ -1556,6 +1753,7 @@
           <div class="cal-title"><b>${label}</b><span>${range}</span></div>
           <button class="icon-btn cal-arrow" data-act="week-nav" data-dir="1" ${ui.weekOffset >= maxOffset ? "disabled" : ""} aria-label="Next week">▶</button>
         </div>
+        <p class="xs muted cal-drag-help" id="drag-help">Drag a study session to another day to move it${window.matchMedia && window.matchMedia("(pointer: coarse)").matches ? " (press and hold, then drag)" : ""}. Or tap it and choose “Move it.”</p>
         <div class="cal-key small"><span class="k ses">Study session</span><span class="k tut">Tutorial</span><span class="k busy">Busy</span><span class="k off">Day off</span></div>
         <div class="cal-grid">${days.map(dayHTML).join("")}</div>
       </section>
@@ -1581,6 +1779,116 @@
 
   /* ---------- Adding and editing from the calendar ---------- */
   const BUSY_PRESETS = [["⚽", "Practice"], ["🏀", "Game"], ["🎭", "Rehearsal"], ["🎵", "Lesson"], ["📖", "Tutoring"], ["🍽️", "Family time"], ["🩺", "Appointment"]];
+
+
+  /* ---------- Drag a study session to another day (mouse, touch, or pen) ---------- */
+  // Find an open time on a day for a session, starting at the time it had.
+  function openTimeOn(x, date) {
+    const s = st(), p = s.prefs;
+    const len = D.toMin(x.end) - D.toMin(x.start);
+    const weekend = D.isWeekend(date);
+    let [w0, w1] = weekend ? [D.toMin(p.weekendStart), D.toMin(p.weekendEnd)] : [D.toMin(p.weekdayStart), D.toMin(p.weekdayEnd)];
+    if (date === D.today()) { const now = new Date(); w0 = Math.max(w0, Math.ceil((now.getHours() * 60 + now.getMinutes() + 10) / 15) * 15); }
+    const plan = s.plan;
+    const others = plan.sessions.filter(y => y.id !== x.id && y.date === date).map(y => [D.toMin(y.start) - 10, D.toMin(y.end) + 10]);
+    const saved = x.pinned; x.pinned = false;           // don't let the session block itself
+    const blocks = window.Planner.busyOn(s, date).concat(others);
+    x.pinned = saved;
+    const free = window.Planner.subtract([w0, w1], blocks).filter(([a, b]) => b - a >= len);
+    if (!free.length) return null;
+    const want = D.toMin(x.start);
+    const fit = free.find(([a, b]) => want >= a && want + len <= b);
+    const start = fit ? want : free.reduce((best, [a]) => (best === null || Math.abs(a - want) < Math.abs(best - want) ? a : best), null);
+    return { start: D.toTime(start), end: D.toTime(start + len) };
+  }
+
+  function dropSession(id, date) {
+    const s = st();
+    const x = s.plan && s.plan.sessions.find(y => y.id === id);
+    if (!x || x.date === date) return;
+    const exam = CFG.EXAMS.find(e => e.id === x.classId);
+    const lastExam = CFG.EXAMS.map(e => e.date).sort().slice(-1)[0];
+    if (date < D.today()) { toast("That day has passed. Pick today or a later day."); return; }
+    if ((exam && date >= exam.date) || (!exam && date >= lastExam)) { toast(`That's on or after your ${exam ? S.className(x.classId) + " " : ""}exam. Pick an earlier day.`); return; }
+    if ((s.prefs.offDates || []).includes(date)) { toast("That's your day off. Pick another day."); return; }
+    const t = openTimeOn(x, date);
+    if (!t) { toast(`No open study time on ${D.pretty(date)}. Try another day.`); return; }
+    const before = { date: x.date, start: x.start, end: x.end, pinned: x.pinned };
+    Object.assign(x, { date, start: t.start, end: t.end, pinned: true });
+    save();
+    render();
+    toast(`Moved to ${D.pretty(date)} at ${D.clock(t.start)}`, () => { Object.assign(x, before); save(); render(); toast("Undone."); });
+  }
+
+  const drag = { id: null, el: null, ghost: null, x0: 0, y0: 0, on: false, timer: null, over: null, suppress: 0, touch: false };
+  function dragEnd(cancel) {
+    clearTimeout(drag.timer);
+    const id = drag.id, over = drag.over;
+    if (drag.ghost) drag.ghost.remove();
+    if (drag.el) drag.el.classList.remove("dragging-src");
+    $$(".cal-day.drop-ok, .cal-day.drop-no").forEach(d => d.classList.remove("drop-ok", "drop-no"));
+    document.body.classList.remove("dragging");
+    const was = drag.on;
+    Object.assign(drag, { id: null, el: null, ghost: null, on: false, over: null });
+    if (was) { drag.suppress = Date.now(); if (!cancel && over) dropSession(id, over); }
+  }
+  function dragStart() {
+    drag.on = true;
+    const r = drag.el.getBoundingClientRect();
+    const g = drag.el.cloneNode(true);
+    g.classList.add("drag-ghost");
+    g.removeAttribute("data-act"); g.removeAttribute("data-drag");
+    g.style.width = r.width + "px";
+    document.body.appendChild(g);
+    drag.ghost = g;
+    drag.el.classList.add("dragging-src");
+    document.body.classList.add("dragging");
+    if (navigator.vibrate) navigator.vibrate(30);
+  }
+  function dragMove(x, y) {
+    if (!drag.ghost) return;
+    drag.ghost.style.transform = `translate(${x + 8}px, ${y + 8}px)`;
+    drag.ghost.style.visibility = "hidden";
+    const day = document.elementFromPoint(x, y);
+    drag.ghost.style.visibility = "";
+    const cell = day && day.closest && day.closest(".cal-day[data-day]");
+    $$(".cal-day.drop-ok, .cal-day.drop-no").forEach(d => { if (d !== cell) d.classList.remove("drop-ok", "drop-no"); });
+    drag.over = cell ? cell.dataset.day : null;
+    if (cell) {
+      const x0 = st().plan.sessions.find(z => z.id === drag.id);
+      const exam = x0 && CFG.EXAMS.find(e => e.id === x0.classId);
+      const ok = cell.dataset.day >= D.today() && (!exam || cell.dataset.day < exam.date);
+      cell.classList.toggle("drop-ok", ok); cell.classList.toggle("drop-no", !ok);
+    }
+    // Scroll the page when dragging near the top or bottom edge.
+    const edge = 60;
+    if (y < edge) window.scrollBy(0, -12); else if (y > window.innerHeight - edge) window.scrollBy(0, 12);
+  }
+  document.addEventListener("pointerdown", e => {
+    const el = e.target.closest && e.target.closest("[data-drag]");
+    if (!el || e.button > 0) return;
+    Object.assign(drag, { id: el.dataset.drag, el, x0: e.clientX, y0: e.clientY, on: false, touch: e.pointerType !== "mouse" });
+    if (drag.touch) drag.timer = setTimeout(() => { if (drag.id) { dragStart(); dragMove(drag.x0, drag.y0); } }, 350);
+  });
+  document.addEventListener("pointermove", e => {
+    if (!drag.id) return;
+    const far = Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 8;
+    if (!drag.on) {
+      if (drag.touch) { if (far) { clearTimeout(drag.timer); drag.id = null; } return; }   // a scroll, not a drag
+      if (!far) return;
+      dragStart();
+    }
+    e.preventDefault();
+    dragMove(e.clientX, e.clientY);
+  });
+  document.addEventListener("pointerup", () => { if (drag.id) dragEnd(false); });
+  document.addEventListener("pointercancel", () => { if (drag.id) dragEnd(true); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && drag.on) dragEnd(true); });
+  // While dragging on a touch screen, don't scroll the page.
+  document.addEventListener("touchmove", e => { if (drag.on) e.preventDefault(); }, { passive: false });
+  // Don't open the session after a drag.
+  document.addEventListener("click", e => { if (Date.now() - drag.suppress < 400 && e.target.closest && e.target.closest(".cal-item")) { e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener("contextmenu", e => { if (drag.on || (drag.id && drag.touch)) e.preventDefault(); });
 
   function addModal(date, mode) {
     ui.addDate = date || "";
@@ -1621,10 +1929,7 @@
             <fieldset class="field" style="border:0;padding:0;margin:0 0 12px"><legend class="small" style="font-weight:600;margin-bottom:4px">Which days? <span class="muted" style="font-weight:500">Tap a quick choice or pick days</span></legend>${dayPicker(date ? [D.dow(date)] : [])}</fieldset>
           </div>
           ${!date ? `<div class="field" id="add-once-date" ${ui.addRepeat === "once" ? "" : "hidden"}><label for="add-date">Which day?</label><input id="add-date" type="date" min="${today}" max="${lastExam}"></div>` : ""}
-          <div class="fields">
-            <div class="field"><label for="add-start">Starts</label><input id="add-start" type="time" value="16:00" required></div>
-            <div class="field"><label for="add-end">Ends (with travel)</label><input id="add-end" type="time" value="17:30" required></div>
-          </div>
+          ${timeRange("add")}
           <button class="btn" type="submit" style="margin-top:4px">Add it</button>
         </form>`;
     } else {
@@ -1651,7 +1956,7 @@
       s.tutorialsUpdatedAt = Date.now();
       toast(`Added: ${S.className(classId)} tutorial, ${D.pretty(date)}`);
     } else if (kind === "busy") {
-      const label = $("#add-label").value.trim(), start = $("#add-start").value, end = $("#add-end").value;
+      const label = $("#add-label").value.trim(), { start, end } = readRange("add");
       if (!label) { toast("Add what it is."); return; }
       if (end <= start) { toast("The end time needs to be after the start time."); return; }
       if (repeating) {
@@ -1681,7 +1986,8 @@
     openModal(`<div class="modal-body"><h3>🙋 ${esc(S.className(t.classId))} tutorial</h3>
       <p>${D.pretty(t.date)}, ${D.clock(t.start)} to ${D.clock(t.end)}</p>
       ${topics.length ? `<h4>Ask about</h4><ul>${topics.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      ${q ? `<h4>My questions</h4><p class="small" style="white-space:pre-line">${esc(q)}</p>` : ""}
+      ${q ? `<h4><a href="${questionsHref(t.classId)}" data-act="modal-close">My questions</a></h4><p class="small" style="white-space:pre-line">${esc(q)}</p>`
+        : `<p class="small"><a href="${questionsHref(t.classId)}" data-act="modal-close">Add to My questions</a> so you remember what to ask.</p>`}
       <p class="small"><a href="#tips/tutorials" data-act="modal-close">How to get the most from tutorials</a></p></div>
       <div class="modal-foot">
         <button class="btn ghost" data-act="tut-del" data-id="${t.id}">Remove</button>
@@ -1714,31 +2020,48 @@
   /* ======================================================================
      TIPS
      ====================================================================== */
-  function pageTips(id) {
-    if (!id) {
-      return `
+  function pageTips() {
+    return `
         <div class="page-head"><h1>Tips</h1><p>Short and useful. Pick one.</p></div>
         <div class="tip-grid">${C.tips.map(t => `<a class="tip-card" href="#tips/${t.id}"><span class="e" aria-hidden="true">${t.emoji}</span><b>${esc(t.title)}</b><span>${esc(t.blurb)}</span></a>`).join("")}</div>`;
-    }
-    const t = C.tips.find(x => x.id === id);
-    if (!t) return pageTips();
-    const back = `<a class="back" href="#tips">← All tips</a>`;
-    const head = `<div class="page-head">${back}<h1><span aria-hidden="true">${t.emoji}</span> ${esc(t.title)}</h1></div>`;
+  }
 
-    if (id === "tutorials") return head + tipsTutorials();
-    if (id === "help") return head + tipsHelp();
-    if (id === "time") return head + tipsTime();
-    if (id === "mindprint") return head + tipsMindprint();
-    if (id === "myths") return head + `<p class="muted">Guess, then tap to flip.</p><div class="myths">${C.myths.map((m, i) => `
+  // What's inside each tip (shown in a pop-up).
+  function tipContent(id) {
+    const t = C.tips.find(x => x.id === id);
+    if (!t) return "";
+    if (id === "tutorials") return tipsTutorials();
+    if (id === "help") return tipsHelp();
+    if (id === "time") return tipsTime();
+    if (id === "mindprint") return tipsMindprint();
+    if (id === "myths") return `<p class="muted">Guess, then tap to flip.</p><div class="myths">${C.myths.map((m, i) => `
       <button class="flip" data-act="flip" data-i="${i}" aria-pressed="${!!ui.flipped[i]}">
         <span class="flip-inner">
           <span class="face front"><span style="font-weight:700;font-size:1.05rem">${esc(m.claim)}</span><small>Tap to flip</small></span>
           <span class="face back"><span class="verdict ${m.answer.toLowerCase()}">${m.answer}</span><span class="small">${esc(m.why)}</span></span>
         </span>
       </button>`).join("")}</div>`;
-    if (t.checklist) return head + `<section class="panel"><ul class="checklist">${t.checklist.map((c, i) => `<li><label><input type="checkbox" data-examcheck="${i}" ${ui.examChecks[i] ? "checked" : ""}> ${esc(c)}</label></li>`).join("")}</ul></section>`;
-    return head + `<p class="muted">${esc(t.blurb)}</p><div class="tip-list">${t.cards.map(c => `
+    if (t.checklist) return `<section class="panel"><ul class="checklist">${t.checklist.map((c, i) => `<li><label><input type="checkbox" data-examcheck="${i}" ${ui.examChecks[i] ? "checked" : ""}> ${esc(c)}</label></li>`).join("")}</ul></section>`;
+    return `<p class="muted">${esc(t.blurb)}</p><div class="tip-list">${t.cards.map(c => `
       <section class="tip-item"><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p><div class="try"><b>Try it:</b> ${esc(c.try)}</div></section>`).join("")}</div>`;
+  }
+
+  // Open a tip as a pop-up over whatever page the student is on.
+  function openTip(id, keepScroll) {
+    const t = C.tips.find(x => x.id === id);
+    if (!t) return;
+    const m = $("#modal");
+    const body = m.open && m.dataset.tip === id ? $(".modal-body", m) : null;
+    const top = keepScroll && body ? body.scrollTop : 0;
+    openModal(`<div class="tip-pop"><div class="tip-head"><h2 id="tip-h"><span aria-hidden="true">${t.emoji}</span> ${esc(t.title)}</h2>
+        <button class="icon-btn" data-act="modal-close" aria-label="Close">✕</button></div>
+      <div class="modal-body">${tipContent(id)}</div></div>`);
+    m.dataset.tip = id;
+    m.classList.add("tip-dialog");
+    m.setAttribute("aria-labelledby", "tip-h");
+    ui.tipOpen = id;
+    if (top) $(".modal-body", m).scrollTop = top;
+    bindDrops();
   }
 
   const HELP = [
@@ -1818,6 +2141,17 @@
   }
 
   /* ---------- MindPrint ---------- */
+  // Links to the MindPrint portal: Clever (if the school set it) as the main button, the direct login under it.
+  function mindprintLinks(compact) {
+    const clever = CFG.MINDPRINT_CLEVER_URL, login = CFG.MINDPRINT_LOGIN_URL;
+    if (!clever && !login) return "";
+    const main = clever
+      ? `<a class="btn ${compact ? "small" : ""}" href="${esc(clever)}" target="_blank" rel="noopener">🧩 Open MindPrint in Clever</a>`
+      : `<a class="btn ${compact ? "small" : ""}" href="${esc(login)}" target="_blank" rel="noopener">🧩 Open MindPrint</a>`;
+    return `<div class="mp-links">${main}${clever && login ? `<p class="xs" style="margin:6px 0 0">Not using Clever? <a href="${esc(login)}" target="_blank" rel="noopener">Sign in to MindPrint directly</a></p>` : ""}
+      <p class="xs muted" style="margin:6px 0 0">Download your report as a PDF there, then upload it ${compact ? "here" : "below"}.</p></div>`;
+  }
+
   function tipsMindprint() {
     const s = st();
     const set = S.mpIsSet();
@@ -1831,13 +2165,14 @@
     if (!set && !ui.mpEdit) {
       return `
         <p class="lead">MindPrint shows how your brain learns best. Add yours and your study sessions will play to your strengths.</p>
-        <section class="panel">${upload}
+        <section class="panel"><h3 class="h4" style="margin-top:0">1. Get your report</h3>${mindprintLinks(false)}<h3 class="h4">2. Upload it</h3>${upload}
           <p class="small" style="margin:12px 0 0">No PDF? <button class="linkish" data-act="mp-edit">Enter it yourself</button>. Don't have a report at all? Ask your advisor.</p>
         </section>`;
     }
     return `
       ${set ? `<section class="panel playbook">${playbookHTML()}</section>` : ""}
       <p style="margin-top:16px">${ui.mpEdit ? "" : `<button class="linkish" data-act="mp-edit">Change my MindPrint</button>`}</p>
+      <section class="panel" style="margin-top:12px"><h3 class="h4" style="margin-top:0">My MindPrint account</h3>${mindprintLinks(true)}</section>
       ${ui.mpEdit ? mpEditor(upload) : ""}`;
   }
 
@@ -2076,19 +2411,30 @@
      ROUTER + RENDER
      ====================================================================== */
   function route() {
-    const [page, sub] = (location.hash || "#today").slice(1).split("/");
+    const [page, sub, extra] = (location.hash || "#today").slice(1).split("/");
     const known = ["today", "plan", "classes", "week", "tips", "start"];
-    return { page: known.includes(page) ? page : "today", sub };
+    return { page: known.includes(page) ? page : "today", sub, extra };
   }
+  // Link to a class's "My questions" box on My classes.
+  const questionsHref = id => `#classes/${id}/questions`;
 
   let lastKey = null;
   function render() {
     const r = route();
+    // Old links like #tips/help: show the Tips page with that tip open.
+    let openTipAfter = null;
+    if (r.page === "tips" && r.sub) { openTipAfter = r.sub; history.replaceState(null, "", "#tips"); r.sub = undefined; }
+    // #classes/<class>/questions opens that class and jumps to My questions.
+    if (r.page === "classes" && r.sub) {
+      if (st().classes[r.sub]) { ui.openClass = r.sub; ui.focusQuestions = r.extra === "questions"; }
+      history.replaceState(null, "", "#classes");
+      r.sub = undefined;
+    }
     renderTabs(r.page === "start" ? "" : r.page);
     renderAccount();
     document.body.classList.toggle("in-setup", r.page === "start");
     const html = r.page === "today" ? pageToday() : r.page === "plan" ? pagePlan() : r.page === "classes" ? pageClasses()
-      : r.page === "week" ? pageWeek() : r.page === "tips" ? pageTips(r.sub) : pageStart(r.sub);
+      : r.page === "week" ? pageWeek() : r.page === "tips" ? pageTips() : pageStart(r.sub);
     $("#main").innerHTML = demoBanner() + html;
     const tab = TABS.find(x => x.id === r.page);
     document.title = `${tab ? tab.label : "Make my plan"} | Exam Prep HQ`;
@@ -2097,6 +2443,13 @@
     if (key !== lastKey) {
       if (lastKey !== null) { window.scrollTo(0, 0); $("#main").focus({ preventScroll: true }); }
       lastKey = key;
+    }
+    if (openTipAfter) openTip(openTipAfter);
+    else if (ui.tipOpen && $("#modal").open && $("#modal").dataset.tip === ui.tipOpen) openTip(ui.tipOpen, true);
+    if (ui.focusQuestions) {
+      ui.focusQuestions = false;
+      const box = document.getElementById(`q-${ui.openClass}`), label = document.getElementById(`questions-${ui.openClass}`);
+      if (box) { (label || box).scrollIntoView({ block: "center" }); box.focus({ preventScroll: true }); box.classList.add("flash"); setTimeout(() => box.classList.remove("flash"), 1600); }
     }
   }
 
@@ -2160,6 +2513,7 @@
         break;
       }
       case "topic-del":
+        if (guideLocked(el.dataset.class)) break;
         undoable("Topic removed.", () => { s.classes[el.dataset.class].topics = s.classes[el.dataset.class].topics.filter(x => x.id !== el.dataset.id); save({ planInputs: true }); });
         render(); break;
       case "guide-del":
@@ -2298,7 +2652,7 @@
         const x = s.plan.sessions.find(y => y.id === el.dataset.id);
         if (x) addStuck(x);
         closeModal();
-        openModal(`<div class="modal-body"><h3>Added to your questions 🙋</h3><p>“Stuck on: ${esc(x ? x.topicText : "")}” is now in your questions for your ${esc(S.className(x ? x.classId : ""))} teacher. Bring it to tutorials.</p></div>
+        openModal(`<div class="modal-body"><h3>Added to your questions 🙋</h3><p>“Stuck on: ${esc(x ? x.topicText : "")}” is now in <a href="${questionsHref(x ? x.classId : "")}" data-act="modal-close">My questions</a> for your ${esc(S.className(x ? x.classId : ""))} teacher. Bring it to tutorials.</p></div>
           <div class="modal-foot"><button class="btn ghost" data-act="modal-close">OK</button><a class="btn" href="#week" data-act="tut-from-stuck" data-class="${x ? x.classId : ""}">Plan a tutorial</a></div>`);
         break;
       }
@@ -2313,16 +2667,26 @@
         if (s.plan) rebuildQuiet(); else save();
         toast(s.prefs.extraBreaks ? "Extra breaks are on. Same study time, more breathing room." : "Extra breaks are off.");
         overwhelmedModal();
-        if ($("#focus").open) { const cur = focus.steps[focus.i]; if (cur && cur.type === "work" && focus.i === 0) { focus.steps = focusSteps(Number(s.prefs.sessionLen) || 30); startStep(); } }
+        if ($("#focus").open) { const cur = focus.steps[focus.i]; if (cur && cur.type === "work" && focus.i === 0) { const wasPaused = focus.paused; focus.steps = focusSteps(Number(s.prefs.sessionLen) || 30); focus.left = focus.steps[0].min * 60; if (wasPaused) renderFocus(); else runTimer(); } }
         break;
       case "focus-from-calm": closeModal(); openFocus(el.dataset.id); break;
       case "open-class": ui.openClass = el.dataset.class; break;
       case "focus-close": closeFocus(); break;
       case "focus-next": nextStep(); break;
-      case "focus-pause":
-        focus.paused = !focus.paused;
-        if (!focus.paused) focus.end = Date.now() + focus.left * 1000;
-        renderFocus(); break;
+      case "range-mode": {
+        const box = el.closest(".trange");
+        box.dataset.mode = el.dataset.v;
+        $$("[data-act=range-mode]", box).forEach(b => b.setAttribute("aria-pressed", String(b === el)));
+        $(".trange-end", box).hidden = el.dataset.v !== "end";
+        $(".trange-len", box).hidden = el.dataset.v !== "len";
+        syncRange(box, el.dataset.v);
+        break;
+      }
+      case "focus-timer":
+        if (focus.paused) runTimer(); else pauseTimer();
+        { const r = $("#focus .f-ring"); if (r) r.focus({ preventScroll: true }); }
+        break;
+      case "focus-questions": e.preventDefault(); saveCheckinIfNeeded(); closeFocus(); location.hash = el.getAttribute("href"); break;
       case "focus-feel": focus.picked = Number(el.dataset.v); renderFocus(); { const b = $(`#focus [data-act="focus-feel"][data-v="${el.dataset.v}"]`); if (b) b.focus(); } break;
       case "focus-stuck": { const x = s.plan.sessions.find(y => y.id === focus.id); if (x) addStuck(x); focus.stuck = true; renderFocus(); break; }
       case "focus-save": saveCheckin(); break;
@@ -2341,7 +2705,9 @@
       case "display": displayModal(); break;
       case "display-set": setDisplay(el.dataset.key, el.dataset.v); displayModal(); break;
       case "demo-reset": localStorage.removeItem("examPrepHQ.demo"); location.reload(); break;
-      case "exp-print": closeModal(); try { window.Exports.print(); } catch (err) { toast(err.message); } break;
+      case "exp-print": printChooser(); break;
+      case "exp-print-full": closeModal(); try { window.Exports.print(); } catch (err) { toast(err.message); } break;
+      case "exp-print-schedule": closeModal(); try { window.Exports.printSchedule(); } catch (err) { toast(err.message); } break;
       case "exp-word": window.Exports.word(); toast("Downloaded."); break;
       case "exp-csv": window.Exports.csv(); toast("Downloaded."); break;
       case "exp-ics": window.Exports.ics(); toast("Calendar file downloaded. Now import it (step 2)."); break;
@@ -2417,7 +2783,7 @@
     const el = e.target;
     if (el.dataset.topic) {
       const [cid, tid] = el.dataset.topic.split("|");
-      const t = st().classes[cid].topics.find(x => x.id === tid);
+      const t = guideLocked(cid) ? null : st().classes[cid].topics.find(x => x.id === tid);
       if (t) { t.text = el.value; save({ planInputs: true }); }
     }
   });
@@ -2426,6 +2792,7 @@
     const f = e.target;
     if (f.dataset.addtopic !== undefined) {
       e.preventDefault();
+      if (guideLocked(f.dataset.addtopic)) return;
       const input = $("input", f);
       const text = input.value.trim();
       if (!text) return;
@@ -2439,7 +2806,7 @@
     if (f.dataset.busyform !== undefined) {
       e.preventDefault();
       const label = $("#b-label").value.trim();
-      const start = $("#b-start").value, end = $("#b-end").value;
+      const { start, end } = readRange("b");
       if (end <= start) { toast("The end time needs to be after the start time."); return; }
       const item = { id: uid(), label, type: ui.busyType, start, end };
       if (ui.busyType === "weekly") {
@@ -2509,8 +2876,25 @@
   });
 
   $("#focus").addEventListener("cancel", ev => { ev.preventDefault(); closeFocus(); });
+  $("#modal").addEventListener("close", () => { if ($("#modal").open) return; ui.tipOpen = null; $("#modal").dataset.tip = ""; });
+  // Tips open as pop-ups instead of separate pages.
+  document.addEventListener("click", e => {
+    const link = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    const href = link.getAttribute("href");
+    const id = href.startsWith("#tips/") ? href.split("/")[1] : null;
+    if (id && C.tips.some(t => t.id === id)) {
+      e.preventDefault(); e.stopPropagation();
+      openTip(id);
+      return;
+    }
+    // A link inside a pop-up that goes to another page closes the pop-up first.
+    if (link.closest("#modal") && !link.dataset.act && $("#modal").open) closeModal();
+  }, true);
 
   /* ---------- Start ---------- */
+  // Going to another page (tabs, Back button) closes an open tip.
+  window.addEventListener("hashchange", () => { if ($("#modal").open && $("#modal").dataset.tip) closeModal(); });
   window.addEventListener("hashchange", render);
   applyDisplay();
   if (S.demo && !st().plan) buildDemo();
