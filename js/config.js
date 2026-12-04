@@ -25,6 +25,9 @@ window.PREP_CONFIG = {
   SEMESTER_LABEL: "Fall 2026 semester exams",
 
   // Tutorial time with teachers (school days only). Students just pick the class and day.
+  // Students are done by noon on exam days, so study sessions for the exams still to come
+  // can start this early on those afternoons.
+  EXAM_DAY_STUDY_FROM: "12:00",
   TUTORIAL_START: "15:15",
   TUTORIAL_END: "15:40",
 
