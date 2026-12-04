@@ -1194,7 +1194,8 @@
     }).join("");
     const free = [[-1, "No"], [6, "Saturday"], [0, "Sunday"]];
     return `
-      <div class="field"><label>On school days</label><div class="choices">${pick(WEEKDAY_TIMES, "weekday")}</div></div>
+      <div class="field"><label>On school days</label><div class="choices">${pick(WEEKDAY_TIMES, "weekday")}</div>
+        ${CFG.EXAM_DAY_STUDY_FROM ? `<p class="xs muted" style="margin:6px 0 0">On exam days you're done by ${CFG.EXAM_DAY_STUDY_FROM === "12:00" ? "noon" : D.clock(CFG.EXAM_DAY_STUDY_FROM)}, so sessions for your next exams can start then.</p>` : ""}</div>
       <div class="field"><label>On weekends</label><div class="choices">${pick(WEEKEND_TIMES, "weekend")}</div></div>
       <div class="field"><label>Want one day a week with no studying at all?</label>
         <div class="seg">${free.map(([v, l]) => `<button type="button" data-act="set" data-path="prefs.freeDay" data-num="1" data-plan="1" data-v="${v}" aria-pressed="${Number(p.freeDay) === v}">${l}</button>`).join("")}</div>
@@ -1786,8 +1787,7 @@
   function openTimeOn(x, date) {
     const s = st(), p = s.prefs;
     const len = D.toMin(x.end) - D.toMin(x.start);
-    const weekend = D.isWeekend(date);
-    let [w0, w1] = weekend ? [D.toMin(p.weekendStart), D.toMin(p.weekendEnd)] : [D.toMin(p.weekdayStart), D.toMin(p.weekdayEnd)];
+    let [w0, w1] = window.Planner.studyWindow(s, date);
     if (date === D.today()) { const now = new Date(); w0 = Math.max(w0, Math.ceil((now.getHours() * 60 + now.getMinutes() + 10) / 15) * 15); }
     const plan = s.plan;
     const others = plan.sessions.filter(y => y.id !== x.id && y.date === date).map(y => [D.toMin(y.start) - 10, D.toMin(y.end) + 10]);
