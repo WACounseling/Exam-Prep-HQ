@@ -36,6 +36,7 @@ A study-planning website for Woodward Academy 7th and 8th graders. Students add 
 - **Quick day buttons** for repeating activities: Mon & Wed, Tue & Thu, Mon, Wed & Fri, or Every weekday, plus individual days. "Just once" adds a one-day activity.
 - **"Can't do it? Move it"** on every session asks "Later today" or "Another day," then finds the next open time.
 - **Drag and drop on My Weekly Schedule:** drag a study session to another day (on an iPad or phone, press and hold first). It keeps its time if that time is open, or moves to the closest open time in the student's study hours. Sessions can't be dropped on past days, days off, or on or after that class's exam. A moved session stays where the student put it when the plan updates. **Undo** is offered.
+- **Exam-day afternoons:** students are done by noon on exam days, so sessions for the exams still to come can start at noon those days (instead of after school). Change the time with `EXAM_DAY_STUDY_FROM` in `js/config.js`. Exam days still get one fewer session than a normal school day.
 - **Activity times:** when adding something they're busy with, students pick a start time, then either an end time or **How long**. End times only list times later the same day, so a backwards time can't be entered.
 - **Plan-ready page:** after setup, buttons to **Print**, **Share**, **View on my dashboard** (Today), and add to a calendar.
 - **➕ Add a session today** (on Today): one tap adds a quick practice session, starting now, on the shakiest topic for the soonest exam.
