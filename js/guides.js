@@ -3334,6 +3334,104 @@ window.GUIDES = {
       }
     ]
   },
+  "Pre-Algebra TP": {
+    "updated": "2026-12-04",
+    "file": "",
+    "examTime": "",
+    "bring": "Pencils, erasers, and a calculator",
+    "topics": [
+      {
+        "text": "Topic 1: Integers (1-1, 1-3, 1-4)",
+        "details": [
+          "comparing and ordering integers (#1-4)",
+          "adding integers (#5-7)",
+          "subtracting integers and evaluating a − b (#8-12)",
+          "change in temperature (#13-14)"
+        ],
+        "resources": [
+          "Review packet pgs. 1-2",
+          "Larson Ch. 1",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 1: Rational Numbers and Fractions (1-2, 1-5, 1-7, 1-9)",
+        "details": [
+          "fractions as terminating or repeating decimals (#15-21)",
+          "multiplying and dividing fractions (#22-25)",
+          "adding and subtracting fractions (#26-27)",
+          "reciprocals (#28-30)"
+        ],
+        "resources": [
+          "Review packet pgs. 3-5",
+          "Larson Ch. 5",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 2: Irrational Numbers and Square Roots (2-2 to 2-5)",
+        "details": [
+          "rational vs. irrational numbers (#31-35)",
+          "estimating square roots (#36-42)",
+          "ordering real numbers (#43)",
+          "square roots and solving x² = 64 (#44-48)"
+        ],
+        "resources": [
+          "Review packet pgs. 6-10",
+          "Larson Ch. 9",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 2: Exponents and Scientific Notation (2-6, 2-9)",
+        "details": [
+          "product and quotient rules (#49-51, #53-54)",
+          "power of a power (#52, #55)",
+          "writing numbers in scientific notation (#56-58, #60-61)",
+          "scientific notation to standard form (#59)"
+        ],
+        "resources": [
+          "Review packet pgs. 10-13",
+          "Larson Ch. 4",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 3: Ratios and Unit Rates (3-1)",
+        "details": [
+          "ratios in simplest form (#62-64)",
+          "equivalent ratios (#65-66)",
+          "ordering ratios (#67-68)",
+          "unit rates and the better buy (#69-74)"
+        ],
+        "resources": [
+          "Review packet pgs. 13-16",
+          "Larson 6-1",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 3: Proportions (6-2, 3-3)",
+        "details": [
+          "solving proportions (#75-78)",
+          "proportion word problems (#79-80, #85-86)",
+          "cross products: is it a proportion? (#81-82)",
+          "solving with cross products (#83-84)"
+        ],
+        "resources": [
+          "Review packet pgs. 16-19",
+          "Larson 6-2 and 6-3",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      }
+    ]
+  },
   "Science 7 CP": {
     "updated": "2026-11-17",
     "file": "",
