@@ -563,7 +563,7 @@ footer { max-width: 1160px; margin: 0 auto; padding: 0 20px 40px; color: var(--m
 .tip-day h3 { margin-bottom: 6px; }
 
 /* Guided setup */
-body.in-setup .tabs { display: none; }
+/* The tabs stay visible during setup and on the plan-ready page too. */
 .wizard { max-width: 720px; margin: 0 auto; background: var(--white); border-radius: var(--r-lg); border: 1px solid var(--line); padding: 28px; }
 .wizard h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--red); }
 .wiz-progress { display: grid; gap: 6px; margin-bottom: 20px; }
@@ -768,7 +768,6 @@ html.hc .tab { color: #fff; }
   .tab .t-icon { font-size: 1.25rem; }
   .tab[aria-current="page"] { border-top-color: var(--yellow); background: rgba(255,255,255,.08); }
   body { padding-bottom: 76px; }
-  body.in-setup { padding-bottom: 0; }
   .toast { bottom: 90px; }
   dialog.focus { max-width: none; width: 100%; height: 100%; max-height: none; margin: 0; border-radius: 0; }
 }
