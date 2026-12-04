@@ -213,11 +213,13 @@
     const a = $("#account");
     if (!window.Drive.enabled()) { a.innerHTML = `<span class="sync"><span class="sync-text">Saved on this device</span></span>${startOverBtn}`; return; }
     if (!window.Drive.user) { a.innerHTML = `${startOverBtn}<button class="btn light small" data-act="signin">Sign in with Google</button>`; return; }
-    const labels = { saving: ["", "Saving..."], saved: ["ok", "Saved to Drive"], reconnect: ["warn", "Not saving"], error: ["warn", "Save failed"], local: ["", "Saved on this device"] };
+    // "sync-ok" / "sync-bad" (not "warn", which is the yellow warning-box style).
+    const labels = { saving: ["", "Saving..."], saved: ["sync-ok", "Saved to Drive"], reconnect: ["sync-bad", "Not saving"], error: ["sync-bad", "Save failed"], local: ["", "Saved on this device"] };
     const [cls, txt] = labels[ui.sync] || labels.saved;
     const u = window.Drive.user;
+    const why = ui.sync === "error" && ui.syncError ? ` title="${esc(ui.syncError)}"` : "";
     a.innerHTML = `
-      <span class="sync ${cls}"><span class="sync-text">${txt}</span></span>
+      <span class="sync ${cls}" role="status"${why}><span class="sync-text">${ui.sync === "error" || ui.sync === "reconnect" ? "⚠ " : ""}${txt}</span></span>
       ${ui.sync === "reconnect" || ui.sync === "error" ? `<button class="btn light small" data-act="reconnect">Reconnect</button>` : ""}
       ${startOverBtn}
       <button class="avatar" data-act="account-menu" aria-label="Account: ${esc(u.email || "")}">${esc((u.given_name || u.name || "?").charAt(0).toUpperCase())}</button>`;
@@ -2865,6 +2867,7 @@
       render();
     } catch (err) {
       ui.sync = window.Drive.user ? "error" : "local";
+      ui.syncError = (err && err.message) || "";
       renderAccount();
       toast(err.message || "Sign-in didn't finish.");
     }
@@ -2874,8 +2877,13 @@
     if (!window.Drive.user) return;
     if (!window.Drive.signedIn()) { ui.sync = "reconnect"; renderAccount(); return; }
     ui.sync = "saving"; renderAccount();
-    try { await window.Drive.saveData(state); S.persistLocal(); ui.sync = "saved"; }
-    catch (err) { ui.sync = "error"; }
+    try { await window.Drive.saveData(state); S.persistLocal(); ui.sync = "saved"; ui.syncError = ""; }
+    catch (err) {
+      // Say why once, so the student (or a teacher helping) can see what went wrong.
+      const msg = (err && err.message) || "Couldn't save to Google Drive.";
+      if (msg !== ui.syncError) toast(`Couldn't save to Google Drive: ${msg} Your work is still saved on this device.`);
+      ui.sync = "error"; ui.syncError = msg;
+    }
     renderAccount();
   });
 
