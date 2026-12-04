@@ -4,7 +4,7 @@
 
    Don't edit this by hand: open admin.html on your site, add or update guides,
    then download the new guides.js and upload it here (replacing this file).
-   Downloaded 2026-12-03.
+   Downloaded 2026-12-04.
    ========================================================================== */
 window.GUIDES = {
   "Algebra CP": {
@@ -3064,6 +3064,81 @@ window.GUIDES = {
           "Notes",
           "Practice sheets",
           "Old tests and quizzes"
+        ]
+      }
+    ]
+  },
+  "Pre-Algebra CP": {
+    "updated": "2026-12-04",
+    "file": "",
+    "examTime": "",
+    "bring": "Pencils and a calculator (calculators are allowed only on marked problems)",
+    "topics": [
+      {
+        "text": "Part A: Integers and Rational Numbers (Unit 1)",
+        "details": [
+          "adding and subtracting integers (#1-6)",
+          "multiplying and dividing integers (#7-10)",
+          "fraction operations and fractions as decimals (#11-14)",
+          "integer word problems (#15-16)"
+        ],
+        "resources": [
+          "Review packet Part A, pgs. 1-2",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Part B: Real Numbers, Exponents, and Scientific Notation (Unit 2)",
+        "details": [
+          "square and cube roots (#17-20)",
+          "rational vs. irrational, estimating roots, x² = 49 (#21-25)",
+          "exponent rules (#26-29)",
+          "scientific notation (#30-33)"
+        ],
+        "resources": [
+          "Review packet Part B, pg. 3",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Part C: Ratios, Proportional Relationships, and Slope (Units 3 & 7)",
+        "details": [
+          "unit rates (#34-37)",
+          "solving proportions (#38-40)",
+          "proportional tables, graphs, and y = kx (#41-46)",
+          "slope and y-intercept (#47-50)"
+        ],
+        "resources": [
+          "Review packet Part C, pgs. 4-5",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Part D: Percents (Unit 4)",
+        "details": [
+          "writing numbers as percents (#51-54)",
+          "percent of a number (#55-57)",
+          "the percent equation (#58-60)",
+          "percent change, discounts, markups, and simple interest (rules in the Remember box)"
+        ],
+        "resources": [
+          "Review packet Part D, pg. 6",
+          "Notes",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Part E: Mixed Review, All Units",
+        "details": [
+          "mixed problems 61-66 (pg. 6)"
+        ],
+        "resources": [
+          "Review packet Part E, pg. 6",
+          "Notes",
+          "Old quizzes and tests"
         ]
       }
     ]
