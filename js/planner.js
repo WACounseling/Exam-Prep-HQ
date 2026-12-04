@@ -35,6 +35,16 @@
     return free;
   }
 
+  // The hours a student can study on a day. On a school-day exam day they're done by noon,
+  // so the window opens at noon (CFG.EXAM_DAY_STUDY_FROM) instead of after school.
+  function studyWindow(state, d) {
+    const p = state.prefs;
+    if (D.isWeekend(d)) return [D.toMin(p.weekendStart), D.toMin(p.weekendEnd)];
+    const isExamDay = CFG.EXAMS.some(e => e.date === d);
+    const start = isExamDay && CFG.EXAM_DAY_STUDY_FROM ? D.toMin(CFG.EXAM_DAY_STUDY_FROM) : D.toMin(p.weekdayStart);
+    return [start, D.toMin(p.weekdayEnd)];
+  }
+
   function buildSlots(state, startDate) {
     const p = state.prefs;
     const exams = CFG.EXAMS;
@@ -46,7 +56,7 @@
       if ((p.offDates || []).includes(d)) continue;
       if (Number(p.freeDay) >= 0 && D.dow(d) === Number(p.freeDay) && !examDates.has(D.addDays(d, 1))) continue;
       const weekend = D.isWeekend(d);
-      const win = weekend ? [D.toMin(p.weekendStart), D.toMin(p.weekendEnd)] : [D.toMin(p.weekdayStart), D.toMin(p.weekdayEnd)];
+      const win = studyWindow(state, d);
       if (!(win[1] > win[0])) continue;
       let cap = Number(weekend ? p.maxWeekend : p.maxWeekday) || 0;
       if (examDates.has(d)) cap = Math.max(1, cap - 1);   // lighter load on exam days
@@ -691,5 +701,5 @@
     };
   }
 
-  window.Planner = { generate, buildSlots, topicsFor, extraSession, busyOn, subtract, chunk };
+  window.Planner = { generate, buildSlots, topicsFor, extraSession, busyOn, subtract, chunk, studyWindow };
 })();
