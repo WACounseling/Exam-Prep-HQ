@@ -462,7 +462,11 @@
         a.topicText = `${a.name || a.topicText} + ${b.name || b.topicText}`;
         a.name = a.topicText;
         a.items = [];
-        a.resources = Array.from(new Set([...(a.resources || []), ...(b.resources || [])])).slice(0, 3);
+        // Keep both topics' pages: "Review packet pgs. 1-2" + "Review packet pgs. 3-5" → "Review packet pgs. 1-2 and pgs. 3-5".
+        const packetRe = /^(review packet|study guide|review sheets?)\s*/i;
+        const pa = (a.resources || []).find(r => packetRe.test(r)), pb = (b.resources || []).find(r => packetRe.test(r));
+        const both = pa && pb && pa !== pb ? `${pa} and ${pb.replace(packetRe, "")}` : (pa || pb);
+        a.resources = Array.from(new Set([...(both ? [both] : []), ...[...(a.resources || []), ...(b.resources || [])].filter(r => r !== pa && r !== pb)])).slice(0, 3);
         a.kind = "focus"; a.combined = true;
         a.combinedWith = [].concat(a.combinedWith || [], b.topicId, b.combinedWith || []);
         a.combinedCount = (a.combinedCount || 1) + (b.combinedCount || 1);
