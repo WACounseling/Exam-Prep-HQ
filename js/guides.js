@@ -107,7 +107,7 @@ window.GUIDES = {
     ]
   },
   "Algebra EP": {
-    "updated": "2026-11-30",
+    "updated": "2026-12-04",
     "file": "",
     "examTime": "",
     "bring": "Pencils, erasers, and a calculator",
@@ -115,48 +115,69 @@ window.GUIDES = {
       {
         "text": "Topic 1: Solving Equations and Inequalities",
         "details": [
-          "lessons 1.1 to 1.7"
+          "multistep equations (#1-14)",
+          "literal equations and writing as a function (#15-18)",
+          "absolute value equations (#19-24)",
+          "solving and graphing inequalities (#25-37)"
         ],
         "resources": [
-          "Review packet pgs. 3-9",
-          "Notes on Google Classroom",
+          "Review packet pgs. 3-7",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Graphing",
+        "details": [
+          "graphing lines (#1-2, #4, #12)",
+          "slope from two points (#6-7, #11)",
+          "slope, intercepts, and parallel or perpendicular slopes (#3, #5, #8-10)"
+        ],
+        "resources": [
+          "Review packet pgs. 8-9",
+          "Notes on Google Classroom/Veracross",
           "Old quizzes and tests"
         ]
       },
       {
         "text": "Topic 2: Linear Equations",
         "details": [
-          "slope-intercept, point-slope, and standard form",
-          "parallel and perpendicular lines"
+          "the coordinate plane (#1-4)",
+          "slope-intercept form (#5-8, #10-11, #13)",
+          "point-slope and standard form (#9, #12, #14, #20)",
+          "parallel, perpendicular, horizontal, and vertical lines (#15-19, #21-22)"
         ],
         "resources": [
           "Review packet pgs. 10-13",
-          "Notes on Google Classroom",
+          "Notes on Google Classroom/Veracross",
           "Old quizzes and tests"
         ]
       },
       {
         "text": "Topic 3: Linear Functions",
         "details": [
-          "functions, domain, and range",
-          "graphs and scatter plots"
+          "functions and function rules (#1-5, #8-9)",
+          "domain and range (#7)",
+          "scatter plots and lines of best fit (#6, #10-11)",
+          "arithmetic sequences (#12-17)"
         ],
         "resources": [
           "Review packet pgs. 14-16",
-          "Notes on Google Classroom",
+          "Notes on Google Classroom/Veracross",
           "Old quizzes and tests"
         ]
       },
       {
-        "text": "Topic 4: Systems of Equations",
+        "text": "Topic 4: Systems of Equations (4.1-4.3)",
         "details": [
-          "graphing",
-          "substitution",
-          "elimination"
+          "the three ways to solve a system (#1-2)",
+          "solving by graphing, substitution, and elimination (#3-6, #8-12, #14, #16)",
+          "one, none, or infinitely many solutions (#13)",
+          "system word problems (#7, #15)"
         ],
         "resources": [
           "Review packet pgs. 17-20",
-          "Notes on Google Classroom",
+          "Notes on Google Classroom/Veracross",
           "Old quizzes and tests"
         ]
       }
@@ -2104,6 +2125,137 @@ window.GUIDES = {
           "D": "2026-12-09",
           "E": "2026-12-10"
         }
+      }
+    ]
+  },
+  "Geometry 8 HP": {
+    "updated": "2026-12-04",
+    "file": "",
+    "examTime": "",
+    "bring": "Pencils, erasers, a calculator, and a compass and straightedge (ruler)",
+    "topics": [
+      {
+        "text": "Topic 1: Points, Lines, Planes, Segments, and Angles (1.1-1.3)",
+        "details": [
+          "points, lines, planes, and rays (#1-3)",
+          "segment addition, midpoints, and angle bisectors (#4-7)",
+          "midpoint and distance formulas (#8-11)",
+          "partitioning a segment (#12-14)"
+        ],
+        "resources": [
+          "Review packet pgs. 3-4",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Constructions (1.2 and 5.1)",
+        "details": [
+          "copying a segment and an angle (#1, #3)",
+          "perpendicular bisectors and perpendicular lines (#2, #4)",
+          "bisecting an angle (#3)",
+          "equilateral triangle and circumscribed circle (#5-6)"
+        ],
+        "resources": [
+          "Review packet pgs. 5-7",
+          "Compass and straightedge (leave all arcs showing)",
+          "Notes on Google Classroom/Veracross"
+        ]
+      },
+      {
+        "text": "Topic 1: Angle Relationships",
+        "details": [
+          "complements, supplements, and linear pairs (#1-2, #4, #6-7)",
+          "vertical angles and solving for x and y (#3, #5)",
+          "naming angle relationships (#8)"
+        ],
+        "resources": [
+          "Review packet pgs. 8-9",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 1: Reasoning and Logic (1.4-1.6)",
+        "details": [
+          "patterns, conjectures, and counterexamples (#1-5)",
+          "conditionals: converse, inverse, contrapositive (#6-8)",
+          "biconditionals (#9-11)",
+          "deductive reasoning (#12-15)"
+        ],
+        "resources": [
+          "Review packet pgs. 10-12",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 1: Proofs (1.7-1.8)",
+        "details": [
+          "properties of equality (#1)",
+          "algebraic proofs (#2)",
+          "two-column and paragraph proofs (#3-5)",
+          "indirect proofs (#6-8)"
+        ],
+        "resources": [
+          "Review packet pgs. 13-15",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Polygons, Perimeter, Circumference, and Area",
+        "details": [
+          "classifying polygons (#1-2)",
+          "circumference and area of circles (#3, #6)",
+          "perimeter and area of rectangles and triangles (#4-5, #7)",
+          "perimeter on the coordinate plane (#8)"
+        ],
+        "resources": [
+          "Review packet pgs. 16-17",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 2: Slopes of Parallel and Perpendicular Lines (2.4)",
+        "details": [
+          "parallel and perpendicular slopes (#1-4)",
+          "writing equations of parallel and perpendicular lines (#5-8)",
+          "proving with slopes (#9)"
+        ],
+        "resources": [
+          "Review packet pgs. 18-19",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 4: Triangle Congruence",
+        "details": [
+          "congruent parts and congruence statements (#1-3)",
+          "triangle angle sum, isosceles and equilateral triangles (#4-6, #12)",
+          "SSS, SAS, ASA, AAS, and HL (#7-11)",
+          "congruence proofs (#13-15)"
+        ],
+        "resources": [
+          "Review packet pgs. 20-24",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
+      },
+      {
+        "text": "Topic 5: Perpendicular and Angle Bisectors (5.1-5.2)",
+        "details": [
+          "perpendicular bisector theorem (#1-2)",
+          "angle bisector theorem (#3-4)",
+          "circumcenters and incenters (#5-9)"
+        ],
+        "resources": [
+          "Review packet pgs. 25-26",
+          "Notes on Google Classroom/Veracross",
+          "Old quizzes and tests"
+        ]
       }
     ]
   },
