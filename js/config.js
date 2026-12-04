@@ -5,7 +5,7 @@
 window.PREP_CONFIG = {
   // 1) Paste your Google OAuth Client ID here (see README.md, "Turn on Google sign-in").
   //    Leave it empty and the site still works; students save on their own device only.
-  GOOGLE_CLIENT_ID: "",
+  GOOGLE_CLIENT_ID: "57516190608-gg6o3ql3dlgnqf1jsb59hi1l1aedanhm.apps.googleusercontent.com",
 
   // 2) Name of the folder the site creates in each student's Google Drive.
   DRIVE_FOLDER_NAME: "Exam Prep - Fall 2026",
