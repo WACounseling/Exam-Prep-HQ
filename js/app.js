@@ -1349,6 +1349,7 @@
     const p = st().prefs;
     const opts = [
       ["three", "Up to 3 sessions on school days", "Right now: up to " + (p.maxWeekday || 2), Number(p.maxWeekday) >= 3],
+      ["four", "Up to 4 sessions on weekend days", "Right now: up to " + (p.maxWeekend || 3), Number(p.maxWeekend) >= 4],
       ["weekday", "Study after tutorials and after dinner", "School days from 4 to 8:30 p.m.", p.weekdayStart <= "16:00" && p.weekdayEnd >= "20:30"],
       ["weekend", "Use weekend mornings and afternoons", "Weekends from 10 a.m. to 5 p.m.", p.weekendStart <= "10:00" && p.weekendEnd >= "17:00"],
       ["freeday", "Study on my free day too", "Your free day is " + (p.freeDay === "" || p.freeDay == null ? "off already" : D.days[Number(p.freeDay)]), p.freeDay === "" || p.freeDay == null]
@@ -1364,6 +1365,7 @@
     const before = s.plan ? s.plan.sessions.filter(x => !x.done && x.date >= D.today()).length : 0;
     undoable("Study time added.", () => {
       if (opt === "three") p.maxWeekday = 3;
+      if (opt === "four") p.maxWeekend = 4;
       if (opt === "weekday") { p.weekdayStart = "16:00"; p.weekdayEnd = "20:30"; }
       if (opt === "weekend") { p.weekendStart = "10:00"; p.weekendEnd = "17:00"; }
       if (opt === "freeday") p.freeDay = "";
@@ -1772,6 +1774,8 @@
           </div>
           <div class="field"><label>Session length</label><div class="seg">${[20, 25, 30, 45].map(v => `<button type="button" data-act="set" data-path="prefs.sessionLen" data-num="1" data-plan="1" data-v="${v}" aria-pressed="${Number(p.sessionLen) === v}">${v} min</button>`).join("")}</div></div>
           <div class="field"><label>Most sessions on a school day</label><div class="seg">${[1, 2, 3].map(v => `<button type="button" data-act="set" data-path="prefs.maxWeekday" data-num="1" data-plan="1" data-v="${v}" aria-pressed="${Number(p.maxWeekday) === v}">${v}</button>`).join("")}</div></div>
+          <div class="field"><label>Most sessions on a weekend day</label><div class="seg">${[2, 3, 4].map(v => `<button type="button" data-act="set" data-path="prefs.maxWeekend" data-num="1" data-plan="1" data-v="${v}" aria-pressed="${Number(p.maxWeekend) === v}">${v}</button>`).join("")}</div>
+            <p class="xs muted" style="margin:6px 0 0">Most students do best with 3. Pick 4 if your plan feels too tight.</p></div>
           <p class="small"><button class="linkish" data-act="list-all">See all my busy times and tutorials as a list</button></p>
         </details>
       </section>
