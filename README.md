@@ -199,14 +199,14 @@ Some exams happen in parts. For example, French and Spanish listening, essay, an
 
 If a student's plan needs more sessions than their study time allows, the plan fits itself first, exam by exam (the earliest exam first): it drops extra rounds for the topics they feel best about. Every topic keeps at least one session, and every class keeps its practice exam. If a topic's first session still doesn't fit before its exam, it takes the place of an extra round from another class. A warning appears only if even that doesn't fit.
 
-### Guides loaded so far (45 of 48 courses)
+### Guides loaded so far (46 of 48 courses)
 
 - **English (all 8):** 7 CP, 7 EP, 7 TP, 7 HP, 8 CP, 8 EP, 8 TP, 8 HP
 - **Science (all 8):** Science 7 CP, EP, TP, HP; Physical Science 8 CP, EP, TP, HP
 - **Social Studies (all 8):** Social Studies 7 CP, EP, TP, HP; U.S. History 8 CP, EP, TP; Civics/Economics 8 HP
 - **World Languages (all 8):** French 1 HP, 7 EP, 8 EP, 8 HP; Spanish 1 HP, 7 EP, 8 EP, 8 HP. French and Spanish 8 include in-class exam parts. *Spanish 7 EP and 1 HP: in-class part dates still needed*
 - **Literature (all 6):** 7 EP, 7 TP, 8 CP, 8 EP, 8 TP, 8 HP. 7 TP uses the 7 EP guide, and 8 TP uses the 8 EP guide.
-- **Mathematics (7 of 10):** Pre-Algebra CP, Pre-Algebra EP, Pre-Algebra HP, Pre-Algebra TP, Algebra CP, Algebra EP, Algebra HP. *Still needed: Algebra TP, Fundamentals of Algebra TP, Geometry 8 HP*
+- **Mathematics (8 of 10):** Pre-Algebra CP, Pre-Algebra EP, Pre-Algebra HP, Pre-Algebra TP, Algebra CP, Algebra EP, Algebra HP, Geometry 8 HP. *Still needed: Algebra TP, Fundamentals of Algebra TP*
 
 Guide topics can set a **session style** that decides the kind of steps students get, for topics that don't fit the usual patterns: `reading` (read a story you haven't seen and answer comprehension questions), `skills` (do a practice skill lesson, check it with the key, and learn from each miss), `membean` (do a Membean training session), `devices` (define each term and find examples), `history` (timeline or cause-and-effect chart), `concepts` (what it is, how it works, why it matters, with a real example), `maps` (label a blank map from memory), `analysis` (political cartoons, charts, and graphs), `essayprep` (thesis and evidence for each possible essay topic), and `math` (worked examples, then similar problems). The Literature, Social Studies, and Science guides use these.
 
