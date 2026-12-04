@@ -83,8 +83,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .account { display: flex; align-items: center; gap: 10px; font-size: var(--fs-sm); }
 .sync { display: inline-flex; align-items: center; gap: 6px; opacity: .95; }
 .sync::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); }
-.sync.ok::before { background: #7ee2a8; }
-.sync.warn::before { background: #ffb3b3; }
+.sync.sync-ok::before { background: #7ee2a8; }
+/* Problem saving: a white pill with dark red text so it stands out on the red header. */
+.sync.sync-bad { background: var(--white); color: #7a1426; font-weight: 800; padding: 4px 10px; border-radius: 999px; opacity: 1; }
+.sync.sync-bad::before { display: none; }
 .avatar {
   width: 34px; height: 34px; border-radius: 50%; background: var(--white); color: var(--red);
   display: grid; place-items: center; font-weight: 800;
@@ -1043,3 +1045,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; -webkit-user-selec
 .cal-day.drop-no { outline: 3px dashed var(--red); outline-offset: -3px; }
 .cal-drag-help { margin: 0 0 8px; }
 .prog-box .session { margin-bottom: 0; }
+
+/* A save problem stays visible on iPads and phones too (the normal status hides there). */
+.account .sync.sync-bad .sync-text { display: inline; }
+@media (max-width: 600px) { .account .sync.sync-bad { display: inline-flex; font-size: .75rem; padding: 3px 8px; } }
